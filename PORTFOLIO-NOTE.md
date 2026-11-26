@@ -1,3 +1,5 @@
 # Portfolio note
 
-Three decisions, each tied to the audience research. First, every book hook states its genre and mood in a line: queer space western, cosy found-family mystery, slow-burn sapphic journey, archaeological mystery. A reader can pick by what they're in the mood for, and each of the overlapping audiences (queer SFF, cosy sci-fi, fantasy mystery) can find their own way in. Second, the reading guide is cover-led and in publication order, with the shared-world note so both fantasy titles work as separate entry points. That puts the visitor's main goal, choosing a book, before everything else on the page. Third, the exploration-game map details (the diamond waypoint, dotted trail and corner brackets) speak to the games-and-worldbuilding audience through visual language alone. That keeps the page calm and readable for visitors who only want a book recommendation.
+Audience research shaped the hooks around the ways queer SFF readers choose their next book, from a queer space western and cosy found family to sapphic fantasy and archaeological mystery, while Grace’s interest in games informed the dotted trail and brass waypoint that guide readers from the moorland to the books.
+
+The reading guide puts book discovery first, keeps the novels in publication order and flags Nivela as a shared setting for the two fantasy titles.

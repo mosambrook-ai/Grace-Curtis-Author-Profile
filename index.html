@@ -6,19 +6,9 @@
 <title>Grace Curtis | Science Fiction and Fantasy Author</title>
 <meta name="description" content="Grace Curtis writes queer science fiction and fantasy. Use the four-book reading guide to find your starting point, from Frontier to Heaven’s Graveyard.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191C32'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23C29A6D'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<!--
-HANDOFF (edit here):
-1 Hero image: replace the <svg> inside .hero-art with <img src="images/hero.jpg" alt="…"> (see marker HERO IMAGE).
-2 Portrait: uncomment the <figure class="portrait"> in #about.
-3 Covers: in #books, swap each <div class="cover ph-*"> for the <img> shown in the comment. MISSING ASSET markers.
-4 Publisher links: Frontier and Floating Hotel have no verified URL yet. Add href in place of the "to follow" span.
-5 Games writing: uncomment the list in #about once links are verified.
-6 Interview: add answers in #conversation, remove the hidden attribute, and remove hidden from the nav link.
--->
 <style>
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/dm-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
 :root{
   --indigo:#191C32; --moon:#EFEDF6; --slate:#272D49; --lav:#B8B2D5; --brass:#C29A6D;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -40,7 +30,7 @@ a{color:inherit}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:10;background:rgba(25,28,50,.92);backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(194,154,109,.28);padding-top:env(safe-area-inset-top,0)}
+  border-bottom:1px solid var(--slate);padding-top:env(safe-area-inset-top,0)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
 .wordmark{font:600 1.35rem/1 var(--serif);text-decoration:none}
 nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
@@ -48,23 +38,19 @@ nav a{color:var(--lav);text-decoration:none;font-weight:500;padding:.4rem 0;bord
 nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 
 /* hero */
-.hero{position:relative;min-height:min(78vh,44rem);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.hero-art{position:absolute;inset:0;z-index:-1}
-.hero-art svg,.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(25,28,50,.96) 6%,rgba(25,28,50,.55) 45%,rgba(25,28,50,0) 75%)}
-.hero .wrap{width:100%;padding-bottom:clamp(2.5rem,7vw,5rem);padding-top:8rem}
-.hero h1{font-size:clamp(3.4rem,11vw,8rem);font-weight:600;letter-spacing:-.025em}
-.sub{font:400 clamp(1.3rem,3.4vw,2rem)/1.3 var(--serif);color:var(--lav);margin-top:.6rem}
-.btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:2rem;background:var(--brass);color:var(--indigo);
-  font:700 1rem/1 var(--sans);text-decoration:none;padding:1rem 1.5rem;border-radius:2px;transition:background .2s}
+.hero{padding:clamp(2rem,5vw,4rem) 0}
+.hero .wrap{display:grid;gap:clamp(1.75rem,4vw,3.5rem);align-items:center}
+.hero h1{font-size:clamp(3rem,5.7vw,5.25rem);font-weight:600;letter-spacing:-.035em}
+.sub{font:italic 400 clamp(1.3rem,2.7vw,1.9rem)/1.3 var(--serif);color:var(--moon);margin-top:.65rem}
+.origin{color:var(--lav);margin-top:.65rem}
+.hero-art{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--slate)}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;background:var(--brass);color:var(--indigo);
+  font:700 1rem/1 var(--sans);text-decoration:none;padding:1rem 1.35rem;border-radius:2px}
 .btn:hover{background:#d3ad82}
-.btn .chev{width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
-.btn:hover .chev{transform:rotate(45deg) translate(2px,0)}
-.trail{position:absolute;right:var(--pad);top:5.5rem;width:min(30vw,11rem);height:auto;opacity:.9}
-.trail path{stroke-dasharray:1 9;stroke-linecap:round}
-@keyframes lay{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
-.trail path{animation:lay 2.4s ease-out .4s both}
-.ph-note{position:absolute;right:var(--pad);bottom:.6rem;font-size:.75rem;color:var(--lav);opacity:.7}
+.btn .chev{width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.trail{position:absolute;z-index:2;right:4%;bottom:5%;width:clamp(4.5rem,18%,8rem);height:auto;pointer-events:none}
+.trail .dots{stroke-dasharray:1 5;stroke-linecap:round}
 
 /* about */
 section{padding:clamp(3.5rem,8vw,6rem) 0}
@@ -76,15 +62,9 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .links a{color:var(--lav);text-decoration-color:var(--brass);text-underline-offset:.25em}
 
 /* books */
-.books{padding-top:1rem}
+.books{padding-top:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
 .books h2{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.8rem,4vw,2.5rem)}
-.books .intro{color:var(--lav);margin:.75rem 0 2.25rem;max-width:36rem}
-.gallery{position:relative;padding:clamp(1.25rem,3vw,2.25rem)}
-.gallery::before,.gallery::after,.gallery .bk{position:absolute;width:1.5rem;height:1.5rem;pointer-events:none}
-.gallery::before{left:0;top:0;border-left:1px solid var(--brass);border-top:1px solid var(--brass)}
-.gallery::after{right:0;bottom:0;border-right:1px solid var(--brass);border-bottom:1px solid var(--brass)}
-.bk.tr{right:0;top:0;border-right:1px solid var(--brass);border-top:1px solid var(--brass)}
-.bk.bl{left:0;bottom:0;border-left:1px solid var(--brass);border-bottom:1px solid var(--brass)}
+.books .intro{color:var(--lav);margin:.65rem 0 1.5rem;max-width:36rem}
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.25rem,3vw,2rem);grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:flex;flex-direction:column}
 .cover{aspect-ratio:2/3;width:100%;border:1px solid var(--slate);display:block;object-fit:contain}
@@ -96,10 +76,9 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .pub .chev{width:.4rem;height:.4rem;border-right:1.5px solid var(--brass);border-top:1.5px solid var(--brass);transform:rotate(45deg);transition:transform .2s}
 .pub:hover .chev,.pub:focus-visible .chev{transform:rotate(45deg) translate(2px,-2px)}
 .pub:hover,.pub:focus-visible{border-bottom-width:2px}
-.pending{color:var(--lav);font-size:.9rem;font-style:italic}
 .world{margin-top:2rem;max-width:44rem;color:var(--lav);display:flex;gap:.8rem;align-items:baseline}
 .world .dia{transform:rotate(45deg) translateY(-1px)}
-.qa-note{margin-top:3rem;padding-top:1.5rem;border-top:1px solid rgba(194,154,109,.35);max-width:44rem}
+.qa-note{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(194,154,109,.35);max-width:44rem}
 .qa-note h3{font-size:1.35rem;margin-bottom:.6rem}
 .qa-note a{text-decoration-color:var(--brass);text-underline-offset:.25em}
 
@@ -115,6 +94,7 @@ blockquote{margin:2.5rem 0;padding-left:1.25rem;border-left:2px solid var(--bras
 footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav);font-size:.9rem}
 
 @media (min-width:48rem){
+  .hero .wrap{grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr)}
   .about .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 }
 @media (min-width:64rem){
@@ -126,11 +106,9 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 }
 @media (max-width:30rem){
   .card h3{font-size:1.2rem}.hook{font-size:.97rem}
-  .trail{top:4.5rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .trail path{animation:none}
   *{transition:none!important}
 }
 </style>
@@ -153,36 +131,81 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 </header>
 
 <main id="top">
-  <section class="hero" aria-labelledby="page-title" style="padding:0">
-    <div class="hero-art">
-      <!-- HERO IMAGE (placeholder): replace this SVG with
-           <img src="images/hero.jpg" alt="Northumbrian moorland at dusk, with a band of light along the horizon" width="1600" height="900"> -->
-      <svg viewBox="0 0 1600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Northumbrian moorland at dusk, with a band of light along the horizon">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#191C32"/><stop offset=".55" stop-color="#3B3F6B"/>
-            <stop offset=".8" stop-color="#8E7FA8"/><stop offset="1" stop-color="#C29A6D"/>
-          </linearGradient>
-        </defs>
-        <rect width="1600" height="800" fill="url(#sky)"/>
-        <path d="M0 520 C200 470 360 500 560 460 S980 480 1180 440 S1500 470 1600 450 V800 H0Z" fill="#2A2E55"/>
-        <path d="M0 600 C260 540 420 600 700 560 S1160 540 1400 580 S1560 560 1600 570 V800 H0Z" fill="#20244A"/>
-        <path d="M0 690 C300 640 520 700 820 670 S1300 650 1600 690 V800 H0Z" fill="#191C32"/>
-      </svg>
-    </div>
-    <svg class="trail" viewBox="0 0 160 120" aria-hidden="true" focusable="false" fill="none">
-      <path d="M4 112 C40 100 40 70 74 66 S120 60 128 34 L150 10" stroke="#C29A6D" stroke-width="2.5" pathLength="100"/>
-      <path d="M150 3l7 7-7 7-7-7z" fill="#C29A6D" stroke="none" style="animation:none;stroke-dasharray:none"/>
-    </svg>
+  <section class="hero" aria-labelledby="page-title">
     <div class="wrap">
-      <h1 id="page-title">Grace Curtis</h1>
-      <p class="sub">Worlds worth getting lost in</p>
-      <a class="btn" href="#books">Explore the books <span class="chev" aria-hidden="true"></span></a>
+      <div>
+        <h1 id="page-title">Grace Curtis</h1>
+        <p class="sub">Worlds worth getting lost in</p>
+        <p class="origin">Science fiction and fantasy from Newcastle upon Tyne</p>
+        <a class="btn" href="#books">Explore the books <span class="chev" aria-hidden="true"></span></a>
+      </div>
+      <div class="hero-art">
+        <img src="images/moorland-1200.webp"
+             srcset="images/moorland-640.webp 640w, images/moorland-1200.webp 1200w"
+             sizes="(min-width: 76rem) 38rem, (min-width: 48rem) 50vw, 94vw"
+             width="1200" height="800" fetchpriority="high"
+             alt="A stone wall winding across moorland beneath a dusk sky">
+        <svg class="trail" viewBox="0 0 120 38" aria-hidden="true" focusable="false" fill="none">
+          <path class="dots" d="M3 34C24 25 38 38 55 25S85 29 106 11" stroke="#C29A6D" stroke-width="2"/>
+          <path d="m112 4 5 5-5 5-5-5z" stroke="#C29A6D" stroke-width="1.5"/>
+        </svg>
+      </div>
     </div>
-    <span class="ph-note" hidden>Placeholder image</span>
   </section>
 
-  <section id="about" class="about" aria-labelledby="about-h">
+  <section id="books" class="books" aria-labelledby="books-h" tabindex="-1">
+    <div class="wrap">
+      <h2 id="books-h"><span class="dia" aria-hidden="true"></span>Where should I start?</h2>
+      <p class="intro">Four novels. Pick the one you’re in the mood for.</p>
+
+      <ul class="cards" role="list">
+        <li class="card">
+          <!-- Approved UK cover: replace the placeholder with
+          <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy"> -->
+          <div class="cover ph-violet" aria-hidden="true"></div>
+          <h3>Frontier</h3>
+          <p class="meta">Science fiction, 2023</p>
+          <p class="hook">A queer space western on a climate-ravaged Earth.</p>
+          <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
+             aria-label="View at publisher: Frontier">View at publisher<span class="chev" aria-hidden="true"></span></a>
+        </li>
+        <li class="card">
+          <!-- Approved UK cover: replace the placeholder with
+          <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="600" height="900" loading="lazy"> -->
+          <div class="cover ph-cobalt" aria-hidden="true"></div>
+          <h3>Floating Hotel</h3>
+          <p class="meta">Science fiction, 2024</p>
+          <p class="hook">A cosy mystery aboard a drifting space hotel, with a found family at its heart.</p>
+          <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/floating-hotel/9781529391688/"
+             aria-label="View at publisher: Floating Hotel">View at publisher<span class="chev" aria-hidden="true"></span></a>
+        </li>
+        <li class="card">
+          <!-- Approved UK cover: replace the placeholder with
+          <img class="cover" src="images/covers/idolfire.webp" alt="" width="600" height="900" loading="lazy"> -->
+          <div class="cover ph-ochre" aria-hidden="true"></div>
+          <h3>Idolfire</h3>
+          <p class="meta">Fantasy, 2025</p>
+          <p class="hook">Two women cross the ruins of an empire in this slow-burn sapphic fantasy.</p>
+          <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/"
+             aria-label="View at publisher: Idolfire">View at publisher<span class="chev" aria-hidden="true"></span></a>
+        </li>
+        <li class="card">
+          <!-- Approved UK cover: replace the placeholder with
+          <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="600" height="900" loading="lazy"> -->
+          <div class="cover ph-teal" aria-hidden="true"></div>
+          <h3>Heaven’s Graveyard</h3>
+          <p class="meta">Fantasy, 2026</p>
+          <p class="hook">An archaeologist unearths a buried city in this sapphic fantasy mystery.</p>
+          <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/heavens-graveyard/9781399730693/"
+             aria-label="View at publisher: Heaven’s Graveyard">View at publisher<span class="chev" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+
+      <p class="world"><span class="dia" aria-hidden="true"></span><span><cite>Idolfire</cite> and <cite>Heaven’s Graveyard</cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h" tabindex="-1">
     <div class="wrap">
       <div>
         <h2 id="about-h">About Grace</h2>
@@ -193,69 +216,13 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <li><a href="URL">Article title, Eurogamer</a></li>
         </ul> -->
         <!-- NORTHUMBRIA DETAIL: add one personal sentence from Grace here -->
+        <aside class="qa-note" aria-labelledby="qa-h">
+          <h3 id="qa-h">From Grace’s Hodderscape Q&amp;A</h3>
+          <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
+        </aside>
       </div>
       <!-- PORTRAIT: uncomment once approved
       <figure class="portrait"><img src="images/grace-portrait.jpg" alt="Portrait of Grace Curtis" width="640" height="800"></figure> -->
-    </div>
-  </section>
-
-  <section id="books" class="books" aria-labelledby="books-h">
-    <div class="wrap">
-      <h2 id="books-h"><span class="dia" aria-hidden="true"></span>Where should I start?</h2>
-      <p class="intro">Four novels, in publication order. Pick by mood: a queer space western, a cosy mystery with found family, or a sapphic fantasy.</p>
-
-      <div class="gallery">
-        <span class="bk tr" aria-hidden="true"></span><span class="bk bl" aria-hidden="true"></span>
-        <ul class="cards">
-
-          <li class="card">
-            <!-- MISSING ASSET: approved UK cover. Replace with
-                 <img class="cover" src="images/covers/frontier.jpg" alt="Cover of Frontier by Grace Curtis" width="600" height="900"> -->
-            <div class="cover ph-violet" aria-hidden="true"></div>
-            <h3>Frontier</h3>
-            <p class="meta">Science fiction, 2023</p>
-            <p class="hook">A queer space western on a climate-ravaged Earth.</p>
-            <!-- MISSING LINK: add the verified UK publisher page, e.g.
-                 <a class="pub" href="URL">Frontier at the UK publisher<span class="chev" aria-hidden="true"></span></a> -->
-            <span class="pending">UK publisher link to follow</span>
-          </li>
-
-          <li class="card">
-            <!-- MISSING ASSET: approved UK cover (floating-hotel.jpg) -->
-            <div class="cover ph-cobalt" aria-hidden="true"></div>
-            <h3>Floating Hotel</h3>
-            <p class="meta">Science fiction, 2024</p>
-            <p class="hook">A cosy mystery aboard a grand hotel drifting through space, with a crew of misfits and a found family at its heart.</p>
-            <!-- MISSING LINK: verified UK publisher page for Floating Hotel -->
-            <span class="pending">UK publisher link to follow</span>
-          </li>
-
-          <li class="card">
-            <!-- MISSING ASSET: approved UK cover (idolfire.jpg) -->
-            <div class="cover ph-ochre" aria-hidden="true"></div>
-            <h3>Idolfire</h3>
-            <p class="meta">Fantasy, 2025</p>
-            <p class="hook">A journey through the ruins of an empire, with a slow-burn sapphic romance.</p>
-            <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/">Idolfire at Hachette UK<span class="chev" aria-hidden="true"></span></a>
-          </li>
-
-          <li class="card">
-            <!-- MISSING ASSET: approved UK cover (heavens-graveyard.jpg) -->
-            <div class="cover ph-teal" aria-hidden="true"></div>
-            <h3>Heaven’s Graveyard</h3>
-            <p class="meta">Fantasy, 2026</p>
-            <p class="hook">An archaeological mystery with buried magic and sapphic romantic drama.</p>
-            <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/heavens-graveyard/9781399730693">Heaven’s Graveyard at Hachette UK<span class="chev" aria-hidden="true"></span></a>
-          </li>
-        </ul>
-      </div>
-
-      <p class="world"><span class="dia" aria-hidden="true"></span><span>Idolfire and Heaven’s Graveyard share a world. They return to the city of Nivela some 2,000 years apart.</span></p>
-
-      <aside class="qa-note" aria-labelledby="qa-h">
-        <h3 id="qa-h">From Grace’s Hodderscape Q&amp;A</h3>
-        <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
-      </aside>
     </div>
   </section>
 
@@ -266,9 +233,10 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <path d="M300 120C265 135 250 165 254 200S280 255 300 268"/><path d="M300 0C180 30 90 120 100 230S210 400 300 440"/>
     </svg>
     <div class="wrap">
-      <h2 id="convo-h">A world worth walking through</h2>
+      <h2 id="convo-h">In conversation</h2>
+      <h3>A world worth walking through</h3>
       <p><!-- INTRO: one or two sentences --></p>
-      <h3><!-- Q1: If you took me on a favourite walk in Northumbria, where would you make me stop, and what would you point out? --></h3>
+      <!-- Q1: If you took me on a favourite walk in Northumbria, where would you make me stop, and what would you point out? -->
       <p><!-- A1 --></p>
       <blockquote><p><!-- PULL QUOTE: Grace’s own approved words --></p></blockquote>
       <!-- Further questions: games and side quests; a tiny queer moment; the Grand Abeona group chat; the most niche thing learned for a book -->
