@@ -5,3 +5,5 @@ Audience research shaped the hooks around the ways queer SFF readers choose thei
 The reading guide puts book discovery first, keeps the novels in publication order and flags Nivela as a shared setting for the two fantasy titles.
 
 The optional, mood-led reading guide is designed to help visitors choose a first Grace Curtis book. Test it with readers to see whether they can choose confidently and reach the book they want to explore.
+
+The original Grace Curtis interview has been received, prepared and published on the author site.

@@ -97,13 +97,25 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .qa-note a{text-decoration-color:var(--brass);text-underline-offset:.25em}
 
 /* interview */
-.convo{position:relative;background:var(--slate);overflow:hidden}
-.convo[hidden]{display:none}
-.convo .contours{position:absolute;right:-2rem;top:0;height:100%;width:min(40%,22rem);opacity:.35;pointer-events:none}
-.convo .wrap{position:relative;max-width:50rem}
-.convo h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
-.convo h3{font:500 1.1rem/1.4 var(--sans);margin:2rem 0 .4rem}
-blockquote{margin:2.5rem 0;padding-left:1.25rem;border-left:2px solid var(--brass);font:400 clamp(1.4rem,3vw,2rem)/1.35 var(--serif)}
+.convo{position:relative;background:var(--slate);color:var(--moon);overflow:hidden}
+.convo .contours{position:absolute;right:-2rem;top:0;height:auto;width:min(24%,16rem);opacity:.18;pointer-events:none}
+.convo .wrap{position:relative;max-width:69rem}
+.convo .convo-copy{max-width:38rem}
+.convo h2{font-size:clamp(2rem,4.5vw,3.35rem);margin-bottom:1rem}
+.convo h3{font:500 clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--serif);margin-bottom:.8rem}
+.qa-entry{border-top:1px solid rgba(194,154,109,.55);margin-top:1.6rem;padding-top:1.45rem}
+.qa-answer{font-family:var(--sans);line-height:1.7}
+.qa-answer strong{font-weight:700}
+.convo blockquote{margin:.85rem 0 0;padding-left:.95rem;border-left:1px solid var(--brass);
+  font:400 clamp(1.2rem,2.3vw,1.7rem)/1.3 var(--serif)}
+@media (min-width:55rem){
+  .qa-answer-with-quote{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,16rem);gap:clamp(1.5rem,4vw,3.75rem);align-items:center}
+  .convo blockquote{margin:0;padding-left:1.25rem}
+}
+@media (max-width:36rem){
+  .convo{scroll-margin-top:2.5rem}
+  .convo .contours{width:5rem;opacity:.12}
+}
 
 footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav);font-size:.9rem}
 
@@ -210,8 +222,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#books">Books</a></li>
-        <!-- Remove hidden when #conversation has real answers -->
-        <li hidden><a href="#conversation">In conversation</a></li>
+        <li><a href="#conversation">In conversation</a></li>
       </ul>
     </nav>
   </div>
@@ -378,20 +389,32 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     </div>
   </section>
 
-  <!-- INTERVIEW: hidden until real answers arrive. Remove `hidden`, fill the intro, Q&As and pull quote. -->
-  <section id="conversation" class="convo" aria-labelledby="convo-h" hidden>
-    <svg class="contours" viewBox="0 0 300 500" aria-hidden="true" focusable="false" fill="none" stroke="#B8B2D5" stroke-width="1">
+  <section id="conversation" class="convo" aria-labelledby="convo-h" tabindex="-1">
+    <svg class="contours" viewBox="0 0 300 350" aria-hidden="true" focusable="false" fill="none" stroke="#B8B2D5" stroke-width="1">
       <path d="M300 40C220 60 160 120 170 200S250 300 300 330"/><path d="M300 80C240 100 205 140 212 200S265 280 300 300"/>
       <path d="M300 120C265 135 250 165 254 200S280 255 300 268"/><path d="M300 0C180 30 90 120 100 230S210 400 300 440"/>
     </svg>
     <div class="wrap">
-      <h2 id="convo-h">In conversation</h2>
-      <h3>A world worth walking through</h3>
-      <p><!-- INTRO: one or two sentences --></p>
-      <!-- Q1: If you took me on a favourite walk in Northumbria, where would you make me stop, and what would you point out? -->
-      <p><!-- A1 --></p>
-      <blockquote><p><!-- PULL QUOTE: Grace’s own approved words --></p></blockquote>
-      <!-- Further questions: games and side quests; a tiny queer moment; the Grand Abeona group chat; the most niche thing learned for a book -->
+      <h2 id="convo-h">A world worth walking through</h2>
+      <p class="convo-copy">A favourite walk with Grace Curtis comes with a murder story and, if you’re lucky, a waterfall. I asked her about the Cheviots, a small queer moment in <cite>Heaven’s Graveyard</cite> and the research rabbit hole she’s still waiting for someone to ask about.</p>
+
+      <div class="qa-entry">
+        <h3 class="convo-copy">If you took me on a favourite walk, where would you make me stop, and what would you point out?</h3>
+        <p class="qa-answer convo-copy"><strong>Grace:</strong> I’d take you up the side of a hill (sorry) in the Cheviots and show you Murder Cleugh, named for an ’orrid murder that occurred there some 400 years ago. It was shocking enough to make the news at the time, but even more shockingly, the murderer got away with it (the victim was only a lower-class woman, after all). A small stone stands to mark the scene of the crime. &amp; then maybe I’d cheer you up and show you a waterfall.</p>
+      </div>
+
+      <div class="qa-entry">
+        <h3 class="convo-copy">Is there a tiny queer moment in one of your books that you’re especially fond of, the sort of thing that would never make it into the blurb?</h3>
+        <div class="qa-answer qa-answer-with-quote">
+          <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite>Heaven’s Graveyard</cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
+          <blockquote class="convo-copy"><p>Let us meditate together on the inherent lesbianism of the broad bean.</p></blockquote>
+        </div>
+      </div>
+
+      <div class="qa-entry">
+        <h3 class="convo-copy">What’s the most niche thing you’ve learned for a book that you’re still waiting for someone to ask you about?</h3>
+        <p class="qa-answer convo-copy"><strong>Grace:</strong> I’m obsessed with the fact that the Spartan military had, as far as we can tell, a slightly below-average record of wins and losses in ancient Greek battles (even if you control for naval battles, which they were famously bad at). All that slavery, child abuse etc., just to have a totally average record. There really is <em>nothing</em> to admire about the Spartans.</p>
+      </div>
     </div>
   </section>
 </main>

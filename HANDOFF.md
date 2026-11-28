@@ -8,6 +8,6 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open 
 | Book covers | The four supplied covers are stored as proportion-preserving WebP files in `images/covers/`. Update the image dimensions if an edition changes. |
 | Grace Curtis portrait | The hero uses the supplied portrait with the visible credit © Nicky Ebbage 2022. |
 | Games writing and Northumbria | Use the markers in About Grace for verified games-writing links and a personal detail from Grace. |
-| Interview | Add Grace’s approved answers and pull quote, then remove `hidden` from `#conversation` and its navigation item. |
+| Interview | Grace’s answers appear in “A world worth walking through”, linked from “In conversation”. |
 
 All four book cards link to verified Hachette UK title pages.
