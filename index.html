@@ -38,18 +38,29 @@ nav a{color:var(--lav);text-decoration:none;font-weight:500;padding:.4rem 0;bord
 nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 
 /* hero */
-.hero{padding:clamp(2rem,5vw,4rem) 0}
-.hero .wrap{display:grid;gap:clamp(1.75rem,4vw,3.5rem);align-items:center}
-.hero h1{font-size:clamp(3rem,5.7vw,5.25rem);font-weight:600;letter-spacing:-.035em}
-.sub{font:italic 400 clamp(1.3rem,2.7vw,1.9rem)/1.3 var(--serif);color:var(--moon);margin-top:.65rem}
-.origin{color:var(--lav);margin-top:.65rem}
-.hero-art{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--slate)}
-.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--indigo);margin-bottom:clamp(1.75rem,4vw,3.5rem);
+  padding:clamp(2.75rem,7vw,6rem) 0}
+.hero-landscape,.hero::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-landscape{z-index:-2;object-fit:cover;object-position:63% 55%}
+.hero::before{content:"";z-index:-1;
+  background:linear-gradient(180deg,#191c32 0%,#191c32ed 24%,#191c32c9 42%,#191c322e 70%,transparent 100%)}
+.hero .wrap{display:grid;align-items:center;gap:clamp(2rem,5vw,4rem)}
+.hero h1{font-size:clamp(2.85rem,8.6vw,8rem);font-weight:600;letter-spacing:-.055em;text-wrap:balance}
+.sub{font:italic 400 clamp(1.4rem,3.35vw,2.9rem)/1.2 var(--serif);color:var(--moon);margin-top:.5rem}
+.origin{max-width:38rem;color:var(--moon);margin-top:.8rem}
+.hero-action{display:flex;align-items:flex-end;gap:.65rem}
+.hero-portrait{position:relative;width:min(71%,16rem);margin:0 auto}
+.hero-frame{display:block;margin:0;background:var(--indigo);border:1px solid var(--brass);
+  box-shadow:0 .55rem 1.5rem #10122580;transform:rotate(-3deg)}
+.hero-frame img{display:block;width:100%;height:auto}
+.hero-frame figcaption{background:var(--indigo);color:var(--moon);border-top:1px solid var(--brass);
+  padding:.34rem .35rem;text-align:center;font:500 .77rem/1.35 var(--sans)}
+.hero-compass{position:absolute;left:calc(100% + .3rem);bottom:-1.2rem;width:clamp(2.6rem,8vw,4.35rem);height:auto;pointer-events:none}
 .btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;background:var(--brass);color:var(--indigo);
   font:700 1rem/1 var(--sans);text-decoration:none;padding:1rem 1.35rem;border-radius:2px}
 .btn:hover{background:#d3ad82}
 .btn .chev{width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-.trail{position:absolute;z-index:2;right:4%;bottom:5%;width:clamp(4.5rem,18%,8rem);height:auto;pointer-events:none}
+.hero-action .trail{display:none;width:clamp(4rem,9vw,8rem);height:auto;align-self:end;margin-bottom:.2rem;pointer-events:none}
 .trail .dots{stroke-dasharray:1 5;stroke-linecap:round}
 
 /* about */
@@ -70,7 +81,6 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .cover{aspect-ratio:2/3;width:100%;height:auto;border:1px solid var(--slate);display:block;object-fit:contain;background:var(--slate)}
 .book-heading{display:flex;align-items:center;gap:.35rem;margin-top:.75rem}
 .book-heading img{flex:none;width:clamp(1.65rem,4vw,2.75rem);height:auto}
-.about-art{display:block;width:clamp(5rem,16vw,10rem);height:auto;justify-self:end;align-self:start}
 .card h3{font-size:1.5rem;margin:0}
 .meta{color:var(--lav);font-size:.9rem}
 .hook{margin:.6rem 0 1rem;flex:1}
@@ -96,8 +106,12 @@ blockquote{margin:2.5rem 0;padding-left:1.25rem;border-left:2px solid var(--bras
 footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav);font-size:.9rem}
 
 @media (min-width:48rem){
-  .hero .wrap{grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr)}
-  .about-art{margin-top:.25rem}
+  .hero{display:grid;align-items:center;min-height:clamp(30rem,50vw,48rem);padding:clamp(3.5rem,7vw,7rem) 0}
+  .hero .wrap{width:100%;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+  .hero-landscape{object-position:center 58%}
+  .hero::before{background:linear-gradient(90deg,#191c32f7 0%,#191c32dc 32%,#191c328c 52%,#191c3212 73%,transparent 100%)}
+  .hero-portrait{width:min(90%,22rem)}
+  .hero-action .trail{display:block}
   .about .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:start}
 }
 @media (min-width:64rem){
@@ -191,23 +205,28 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 
 <main id="top">
   <section class="hero" aria-labelledby="page-title">
+    <img class="hero-landscape" src="images/golden-moorland-1672.webp"
+         srcset="images/golden-moorland-1040.webp 1040w, images/golden-moorland-1672.webp 1672w"
+         sizes="(max-width: 47.99rem) 1040px, 100vw" width="1672" height="941" fetchpriority="high" alt="">
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <h1 id="page-title">Grace Curtis</h1>
         <p class="sub">Worlds worth getting lost in</p>
-        <p class="origin">Science fiction and fantasy from Newcastle upon Tyne</p>
-        <a class="btn" href="#mood-selector">Explore the books <span class="chev" aria-hidden="true"></span></a>
+        <p class="origin">Science fiction, fantasy and a weakness for a good side quest.</p>
+        <div class="hero-action">
+          <a class="btn" href="#mood-selector">Explore the books <span class="chev" aria-hidden="true"></span></a>
+          <svg class="trail" viewBox="0 0 120 38" aria-hidden="true" focusable="false" fill="none">
+            <path class="dots" d="M3 28C24 28 28 11 46 20S78 31 105 11" stroke="#C29A6D" stroke-width="2"/>
+            <path d="m112 4 5 5-5 5-5-5z" stroke="#C29A6D" stroke-width="1.5"/>
+          </svg>
+        </div>
       </div>
-      <div class="hero-art">
-        <img src="images/moorland-1200.webp"
-             srcset="images/moorland-640.webp 640w, images/moorland-1200.webp 1200w"
-             sizes="(min-width: 76rem) 38rem, (min-width: 48rem) 50vw, 94vw"
-             width="1200" height="800" fetchpriority="high"
-             alt="A stone wall winding across moorland beneath a dusk sky">
-        <svg class="trail" viewBox="0 0 120 38" aria-hidden="true" focusable="false" fill="none">
-          <path class="dots" d="M3 34C24 25 38 38 55 25S85 29 106 11" stroke="#C29A6D" stroke-width="2"/>
-          <path d="m112 4 5 5-5 5-5-5z" stroke="#C29A6D" stroke-width="1.5"/>
-        </svg>
+      <div class="hero-portrait">
+        <figure class="hero-frame">
+          <img src="images/grace-curtis-portrait.webp" width="640" height="640" alt="Grace Curtis">
+          <figcaption>© Nicky Ebbage 2022</figcaption>
+        </figure>
+        <img class="hero-compass" src="images/illustrations/compass-heather.webp" width="320" height="320" alt="">
       </div>
     </div>
   </section>
@@ -323,7 +342,6 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
         </aside>
       </div>
-      <img class="about-art" src="images/illustrations/compass-heather.webp" width="320" height="320" alt="" loading="lazy">
       <!-- PORTRAIT: uncomment once approved
       <figure class="portrait"><img src="images/grace-portrait.jpg" alt="Portrait of Grace Curtis" width="640" height="800"></figure> -->
     </div>
