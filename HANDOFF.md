@@ -1,6 +1,6 @@
 # Grace Curtis author profile
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open `http://127.0.0.1:8000/`. The site is static HTML and CSS. Fraunces and DM Sans are served locally from `fonts/` with their Open Font licences.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open `http://127.0.0.1:8000/`. The site is static HTML and CSS. Fraunces, DM Sans and the hero-only Instrument Serif are served locally from `fonts/` with their Open Font licences.
 
 | Asset or content | Update in `index.html` |
 | --- | --- |
