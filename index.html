@@ -115,7 +115,41 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+/* mood selector */
+.mood-selector{padding:0 0 clamp(2.5rem,5vw,4rem)}
+.mood-panel{position:relative;isolation:isolate;overflow:hidden;max-width:50rem;margin:auto;padding:clamp(1.5rem,5vw,3.25rem);
+  border:1px solid var(--brass);border-radius:1.4rem;background:var(--moon);color:var(--indigo)}
+.mood-panel :focus-visible{outline-color:var(--indigo)}
+.mood-panel [hidden]{display:none}
+.mood-panel h2{font-size:clamp(1.9rem,4.7vw,3.65rem);font-weight:600;text-wrap:balance}
+.mood-decoration{position:absolute;z-index:-1;width:clamp(2.5rem,10%,6rem);height:auto;pointer-events:none}
+.mood-contours{top:0;left:0;color:#9b8ab4;opacity:.34}
+.mood-waypoint{bottom:0;right:0;color:#9a6c39;opacity:.66}
+.mood-prompt{text-align:center}
+.mood-options{display:grid;gap:.6rem;max-width:38rem;margin:1.35rem auto 0}
+.mood-option,.mood-reset{font:600 1rem/1.35 var(--sans);color:inherit;cursor:pointer}
+.mood-option{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.8rem;align-items:center;min-height:3.85rem;padding:.25rem .75rem;
+  border:1px solid #987147;border-radius:.65rem;background:transparent;text-align:left}
+.mood-option:focus-visible{background:#e4dced}
+@media (hover:hover){.mood-option:hover{background:#e4dced}}
+.mood-option img{width:3.5rem;height:3.25rem;object-fit:contain}
+.mood-browse,.mood-reset{text-decoration:underline;text-underline-offset:.2em}
+.mood-browse{display:table;margin:1rem auto 0;font-weight:600}
+.mood-result{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center}
+.mood-result h2{font-size:clamp(1.65rem,3.5vw,2.8rem)}
+.mood-result-title{font:italic 600 clamp(2.3rem,6vw,4.6rem)/1.08 var(--serif);margin:.35rem 0 .7rem;overflow-wrap:anywhere}
+.mood-result img{display:block;width:min(100%,15rem);height:auto;margin-inline:auto}
+.mood-result .btn{line-height:1.3;border-radius:.55rem;margin-top:1rem}
+.mood-reset{display:block;padding:.6rem 0;border:0;background:transparent;margin-top:.3rem;text-align:left}
+.card:target{outline:2px solid var(--brass);outline-offset:5px}
+@media (max-width:36rem){
+  .mood-result{grid-template-columns:minmax(0,1fr)}
+  .mood-result img{width:min(100%,8rem)}
+  .mood-option{grid-template-columns:2.8rem minmax(0,1fr);gap:.55rem}
+  .mood-option img{width:2.8rem}
+}
 </style>
+<script src="mood-selector.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#books">Skip to the reading guide</a>
@@ -141,7 +175,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         <h1 id="page-title">Grace Curtis</h1>
         <p class="sub">Worlds worth getting lost in</p>
         <p class="origin">Science fiction and fantasy from Newcastle upon Tyne</p>
-        <a class="btn" href="#books">Explore the books <span class="chev" aria-hidden="true"></span></a>
+        <a class="btn" href="#mood-selector">Explore the books <span class="chev" aria-hidden="true"></span></a>
       </div>
       <div class="hero-art">
         <img src="images/moorland-1200.webp"
@@ -157,13 +191,47 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     </div>
   </section>
 
+  <section class="mood-selector" id="mood-selector" aria-label="Book selector" tabindex="-1">
+    <div class="wrap">
+      <div class="mood-panel">
+        <svg class="mood-decoration mood-contours" viewBox="0 0 96 88" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+          <path d="M0 83C30 78 8 54 37 49S44 14 71 12 94 0 94 0M0 69C22 63 8 45 30 40S37 10 60 7 74 0 74 0M0 55C14 51 8 36 23 31S29 6 48 0M0 41C8 37 7 26 16 21S22 4 34 0M0 25C6 19 13 10 20 0"/>
+        </svg>
+        <svg class="mood-decoration mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 66C29 66 25 37 45 40S72 44 78 22L83 14" stroke-linecap="round" stroke-dasharray="1 4"/>
+          <path d="m86 4 4 4-4 4-4-4z"/>
+        </svg>
+        <div class="mood-prompt">
+          <h2>What are you in the mood for?</h2>
+          <div class="mood-options" hidden>
+          <button class="mood-option" type="button" data-book="idolfire">A slow-burn sapphic romance</button>
+          <button class="mood-option" type="button" data-book="floating-hotel">A cosy mystery in space</button>
+          <button class="mood-option" type="button" data-book="frontier">A queer space western</button>
+          <button class="mood-option" type="button" data-book="heavens-graveyard">A mystery buried in ancient ruins</button>
+          </div>
+        </div>
+        <div class="mood-result" hidden>
+          <div>
+            <h2 tabindex="-1">Your next read</h2>
+            <p class="mood-result-title"></p>
+            <p class="mood-result-hook"></p>
+            <a class="btn mood-explore"></a>
+            <button class="mood-reset" type="button">Pick another mood</button>
+          </div>
+          <div class="mood-result-art"></div>
+        </div>
+        <a class="mood-browse" href="#books">Browse all four books</a>
+      </div>
+    </div>
+  </section>
+
   <section id="books" class="books" aria-labelledby="books-h" tabindex="-1">
     <div class="wrap">
       <h2 id="books-h"><span class="dia" aria-hidden="true"></span>Where should I start?</h2>
       <p class="intro">Four novels. Pick the one you’re in the mood for.</p>
 
       <ul class="cards" role="list">
-        <li class="card">
+        <li class="card" id="frontier" tabindex="-1">
           <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
           <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3>Frontier</h3></div>
           <p class="meta">Science fiction, 2023</p>
@@ -171,7 +239,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
              aria-label="View at publisher: Frontier">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card">
+        <li class="card" id="floating-hotel" tabindex="-1">
           <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
           <div class="book-heading"><img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="" loading="lazy"><h3>Floating Hotel</h3></div>
           <p class="meta">Science fiction, 2024</p>
@@ -179,7 +247,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/floating-hotel/9781529391688/"
              aria-label="View at publisher: Floating Hotel">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card">
+        <li class="card" id="idolfire" tabindex="-1">
           <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
           <div class="book-heading"><img src="images/illustrations/idolfire.webp" width="192" height="192" alt="" loading="lazy"><h3>Idolfire</h3></div>
           <p class="meta">Fantasy, 2025</p>
@@ -187,7 +255,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/"
              aria-label="View at publisher: Idolfire">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card">
+        <li class="card" id="heavens-graveyard" tabindex="-1">
           <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
           <div class="book-heading"><img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="" loading="lazy"><h3>Heaven’s Graveyard</h3></div>
           <p class="meta">Fantasy, 2026</p>
