@@ -53,8 +53,7 @@ nav a{color:var(--lav);text-decoration:none;font-weight:500;padding:.4rem 0;bord
 nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 
 /* hero */
-.hero{--hero-serif:"Instrument Serif",var(--serif);position:relative;isolation:isolate;overflow:hidden;background:var(--indigo);margin-bottom:clamp(1.75rem,4vw,3.5rem);
-  padding:clamp(2.75rem,7vw,6rem) 0}
+.hero{--hero-serif:"Instrument Serif",var(--serif);position:relative;isolation:isolate;overflow:hidden;background:var(--indigo);padding:clamp(2.75rem,7vw,6rem) 0}
 .hero-landscape,.hero::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-landscape{z-index:-2;object-fit:cover;object-position:63% 55%}
 .hero::before{content:"";z-index:-1;
@@ -80,7 +79,9 @@ nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 
 /* about */
 section{padding:clamp(3.5rem,8vw,6rem) 0}
-.about .wrap{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
+.about{background:var(--slate);border-block:1px solid #c29a6d40}
+.about .wrap{display:grid;gap:clamp(1.25rem,5vw,4rem);grid-template-columns:minmax(0,1fr)}
+.about-heather{display:block;width:clamp(5rem,15vw,14rem);max-width:100%;height:auto;justify-self:center;align-self:center}
 .about h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
 .about p{max-width:38rem;color:var(--moon)}
 .about .about-role{margin-top:.8rem}
@@ -90,6 +91,10 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 
 /* books */
 .books{padding-top:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
+.books-header{position:relative;isolation:isolate;min-height:clamp(3.2rem,7vw,6rem);display:flex;align-items:center;gap:clamp(.55rem,2vw,1.4rem)}
+.gallery-hat{width:clamp(2.4rem,7vw,5.25rem);height:auto;flex:none}
+.gallery-contours{position:absolute;right:0;top:0;height:100%;width:min(45%,26rem);z-index:-1;pointer-events:none;
+  color:var(--lav);opacity:.37;mask-image:linear-gradient(270deg,#000 25%,transparent 90%)}
 .books h2{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.8rem,4vw,2.5rem)}
 .books .cards{margin-top:1.5rem}
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.25rem,3vw,2rem);grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -112,8 +117,8 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .qa-note a{text-decoration-color:var(--brass);text-underline-offset:.25em}
 
 /* interview */
-.convo{position:relative;background:var(--slate);color:var(--moon);overflow:hidden}
-.convo .contours{position:absolute;right:-2rem;top:0;height:auto;width:min(24%,16rem);opacity:.18;pointer-events:none}
+.convo{position:relative;background:linear-gradient(160deg,#22263f 0%,var(--indigo) 66%);color:var(--moon);overflow:hidden}
+.convo .contours{position:absolute;right:-2rem;top:0;height:auto;width:min(24%,16rem);opacity:.28;pointer-events:none}
 .convo .wrap{position:relative;max-width:69rem}
 .convo .convo-copy{max-width:38rem}
 .convo h2{font-size:clamp(2rem,4.5vw,3.35rem);margin-bottom:.4rem}
@@ -122,16 +127,20 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .qa-entry{border-top:1px solid rgba(194,154,109,.55);margin-top:1.6rem;padding-top:1.45rem}
 .qa-answer{font-family:var(--sans);line-height:1.7}
 .qa-answer strong{font-weight:700}
-.convo blockquote{margin:.85rem 0 0;padding-left:.95rem;border-left:1px solid var(--brass);
-  font:400 clamp(1.2rem,2.3vw,1.7rem)/1.3 var(--serif)}
+.convo blockquote{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.7rem;margin:.85rem 0 0;padding:clamp(.85rem,2vw,1.35rem);border-inline-start:2px solid var(--brass);border-radius:.45rem;
+  background:#e6def2;color:var(--indigo);font:400 clamp(1.15rem,1.65vw,1.55rem)/1.35 var(--serif)}
+.quote-bean{display:block;width:clamp(2.65rem,5.5vw,4.6rem);height:auto}
 @media (min-width:55rem){
-  .qa-answer-with-quote{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,16rem);gap:clamp(1.5rem,4vw,3.75rem);align-items:center}
-  .convo blockquote{margin:0;padding-left:1.25rem}
+  .qa-answer-with-quote{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,21rem);gap:clamp(1.1rem,3vw,2.4rem);align-items:center}
+  .convo blockquote{margin:0}
 }
 @media (max-width:36rem){
   .convo,#books,#mood-selector,#about,.card h3{scroll-margin-top:2.5rem}
   .hero-frame figcaption{padding:.45rem .4rem;font-size:.875rem}
-  .convo .contours{width:5rem;opacity:.12}
+  .convo .contours{width:5rem;opacity:.16}
+  .gallery-contours{width:30%;opacity:.24}
+  .about-heather{justify-self:end}
 }
 
 footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav);font-size:.9rem}
@@ -143,7 +152,8 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   .hero::before{background:linear-gradient(90deg,#191c32f7 0%,#191c32dc 32%,#191c328c 52%,#191c3212 73%,transparent 100%)}
   .hero-portrait{width:min(83%,19rem)}
   .hero-action .trail{display:block}
-  .about .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .about .wrap{grid-template-columns:minmax(0,38rem) minmax(0,1fr)}
+  .about-heather{width:clamp(8rem,17vw,14rem)}
 }
 @media (min-width:64rem){
   .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -161,7 +171,16 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   *{transition:none!important}
 }
 /* mood selector */
-.mood-selector{padding:0 0 clamp(2.5rem,5vw,4rem)}
+.mood-selector{position:relative;padding:clamp(3.25rem,5.5vw,5rem) 0 clamp(2.5rem,5vw,4rem)}
+.selector-route{position:absolute;bottom:auto;top:0;left:max(1.15rem,calc(50% - 24rem));width:clamp(10rem,29vw,24rem);
+  height:clamp(3.1rem,5.25vw,4.75rem);color:var(--brass);opacity:.8;pointer-events:none}
+.selector-route path{vector-effect:non-scaling-stroke}
+.selector-route .route-compact{display:none}
+@media (max-width:40rem){
+  .selector-route{width:7rem;height:3.05rem;left:1.35rem}
+  .selector-route .route-wide{display:none}
+  .selector-route .route-compact{display:block}
+}
 .mood-panel{position:relative;isolation:isolate;overflow:hidden;max-width:50rem;margin:auto;padding:clamp(1.5rem,5vw,3.25rem);
   border:1px solid var(--brass);border-radius:1.4rem;background:var(--moon);color:var(--indigo)}
 .mood-panel :focus-visible{outline-color:var(--indigo)}
@@ -188,12 +207,13 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 .mood-followup h2{max-width:22ch;margin-inline:auto;font-size:clamp(1.65rem,4.1vw,3rem)}
 .mood-waypoint-marker{fill:var(--brass);stroke:#805422}
 @media (prefers-reduced-motion:no-preference){
-  .mood-panel:has(.mood-result:not([hidden])) .mood-waypoint-marker{animation:mood-waypoint-arrive .46s ease-out}
+  .mood-panel:has(.mood-result:not([hidden])) .mood-waypoint-marker{animation:mood-waypoint-arrive .52s cubic-bezier(.36,.05,.3,1)}
 }
 @keyframes mood-waypoint-arrive{
-  0%{transform:translate(-19px,25px)}
-  45%{transform:translate(-10px,20px)}
-  75%{transform:translate(-5px,8px)}
+  0%{transform:translate(-19px,26px)}
+  40%{transform:translate(-12px,23px)}
+  70%{transform:translate(-7px,14px)}
+  85%{transform:translate(-5px,8px)}
   100%{transform:translate(0,0)}
 }
 .mood-options{display:grid;gap:.6rem;max-width:38rem;margin:1.35rem auto 0}
@@ -274,6 +294,16 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   </section>
 
   <section class="mood-selector" id="mood-selector" aria-label="Book selector" tabindex="-1">
+    <svg class="selector-route" viewBox="0 0 384 76" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35">
+      <g class="route-wide">
+        <path d="M117-4C138 12 91 24 106 35S182 21 199 37 199 54 228 62" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="m228 57 5 5-5 5-5-5z" fill="currentColor"/>
+      </g>
+      <g class="route-compact">
+        <path d="M21-3C35 17 135 10 138 27S67 36 90 51 190 44 241 62" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="m241 57 14 5-14 5-14-5z" fill="currentColor"/>
+      </g>
+    </svg>
     <div class="wrap">
       <div class="mood-panel">
         <svg class="mood-decoration mood-contours mood-contours-start" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
@@ -340,7 +370,13 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 
   <section id="books" class="books" aria-labelledby="books-h" tabindex="-1">
     <div class="wrap">
-      <h2 id="books-h"><span class="dia" aria-hidden="true"></span>All four novels</h2>
+      <div class="books-header">
+        <svg class="gallery-contours" viewBox="0 0 240 113" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1">
+          <use href="#mood-contour-lines" transform="translate(240 0) scale(-1 1)"/>
+        </svg>
+        <h2 id="books-h"><span class="dia" aria-hidden="true"></span>All four novels</h2>
+        <img class="gallery-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy">
+      </div>
 
       <ul class="cards" role="list">
         <li class="card">
@@ -401,8 +437,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
         </aside>
       </div>
-      <!-- PORTRAIT: uncomment once approved
-      <figure class="portrait"><img src="images/grace-portrait.jpg" alt="Portrait of Grace Curtis" width="640" height="800"></figure> -->
+      <img class="about-heather" src="images/illustrations/heather-sprig.webp" width="338" height="440" alt="" loading="lazy">
     </div>
   </section>
 
@@ -412,7 +447,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <path d="M300 120C265 135 250 165 254 200S280 255 300 268"/><path d="M300 0C180 30 90 120 100 230S210 400 300 440"/>
     </svg>
     <div class="wrap">
-      <h2 id="convo-h">A world worth walking through</h2>
+      <h2 id="convo-h">In conversation with Grace</h2>
       <p class="convo-byline">Interview by Mollie Sambrook</p>
       <p class="convo-copy">A favourite walk with Grace Curtis comes with a murder story and, if you’re lucky, a waterfall. I asked her about the Cheviots, a small queer moment in <cite>Heaven’s Graveyard</cite> and the research rabbit hole she’s still waiting for someone to ask about.</p>
 
@@ -425,7 +460,10 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         <h3 class="convo-copy">Is there a tiny queer moment in one of your books that you’re especially fond of, the sort of thing that would never make it into the blurb?</h3>
         <div class="qa-answer qa-answer-with-quote">
           <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
-          <blockquote class="convo-copy"><p>Let us meditate together on the inherent lesbianism of the broad bean.</p></blockquote>
+          <blockquote class="convo-copy">
+            <p>“Let us meditate together on the inherent lesbianism of the broad bean.”</p>
+            <img class="quote-bean" src="images/illustrations/broad-bean-pod.webp" width="192" height="152" alt="" loading="lazy">
+          </blockquote>
         </div>
       </div>
 
