@@ -62,19 +62,36 @@ nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 .hero h1{font:500 clamp(3.25rem,6.67vw,6.25rem)/1.03 var(--serif);letter-spacing:normal}
 .hero .sub{font:italic 400 clamp(1.4rem,2.29vw,2.18rem)/1.15 var(--hero-serif);color:var(--moon);margin-top:.65rem}
 .origin{max-width:38rem;color:var(--moon);margin-top:.8rem}
-.hero-action{display:flex;align-items:flex-end;gap:.65rem}
+.hero-action{display:inline-flex;position:relative;align-items:flex-end}
 .hero-portrait{position:relative;width:min(71%,16rem);margin:0 auto}
 .hero-frame{display:block;margin:0;background:var(--indigo);border:1px solid var(--brass);
   box-shadow:0 .55rem 1.5rem #10122580;transform:rotate(-1.6deg)}
 .hero-frame img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:38% center}
 .hero-frame figcaption{background:var(--indigo);color:var(--moon);border-top:1px solid var(--brass);
   padding:.34rem .35rem;text-align:center;font:500 .77rem/1.35 var(--sans)}
-.hero-compass{position:absolute;left:calc(100% + .45rem);bottom:-.95rem;width:clamp(2.6rem,8vw,4.35rem);height:auto;pointer-events:none}
+.hero-portrait-details{position:absolute;left:calc(100% + .3rem);bottom:-.8rem;width:clamp(2.55rem,5vw,4.25rem);pointer-events:none}
+.hero-compass{position:relative;display:block;width:100%;height:auto}
+.hero-heather{position:absolute;left:.4rem;bottom:69%;width:70%;height:auto;transform:rotate(21deg)}
+.hero-spacecraft{display:none}
 .btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;background:var(--brass);color:var(--indigo);
   font:700 1rem/1 var(--sans);text-decoration:none;padding:1rem 1.35rem;border-radius:2px}
 .btn:hover{background:#d3ad82}
 .btn .chev{width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
-.hero-action .trail{display:none;width:clamp(4rem,9vw,8rem);height:auto;align-self:end;margin-bottom:.2rem;pointer-events:none}
+.hero-action .trail{display:none;position:absolute;left:calc(100% + .55rem);top:calc(100% - 1.5rem);
+  width:clamp(6rem,13vw,12rem);height:auto;overflow:visible;pointer-events:none}
+.hero-waypoint{fill:var(--brass);stroke:#805422;stroke-width:.7}
+@media (prefers-reduced-motion:no-preference){
+  .hero-action .btn:focus-visible + .trail .hero-waypoint{animation:hero-waypoint-travel .55s ease-out both}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .hero-action .btn:hover + .trail .hero-waypoint{animation:hero-waypoint-travel .55s ease-out both}
+}
+@keyframes hero-waypoint-travel{
+  0%{transform:translate(0,0)}
+  35%{transform:translate(13px,-2px)}
+  65%{transform:translate(28px,-3px)}
+  100%{transform:translate(42px,1px)}
+}
 .trail .dots{stroke-dasharray:1 5;stroke-linecap:round}
 
 /* about */
@@ -146,11 +163,12 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav);font-size:.9rem}
 
 @media (min-width:48rem){
-  .hero{display:grid;align-items:center;min-height:clamp(29rem,41.67vw,40rem);padding:clamp(2.5rem,4vw,4rem) 0}
+  .hero{display:grid;align-items:center;min-height:clamp(26rem,35.5vw,37rem);padding:clamp(2rem,3.2vw,3rem) 0}
   .hero .wrap{width:100%;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
-  .hero-landscape{object-position:center 63%}
+  .hero-landscape{object-position:center 67%}
   .hero::before{background:linear-gradient(90deg,#191c32f7 0%,#191c32dc 32%,#191c328c 52%,#191c3212 73%,transparent 100%)}
-  .hero-portrait{width:min(83%,19rem)}
+  .hero-portrait{width:min(81%,17.25rem)}
+  .hero-spacecraft{display:block;position:absolute;z-index:-1;top:21%;left:63%;width:clamp(1.8rem,3.35vw,3.2rem);height:auto;opacity:.36;filter:brightness(.72) saturate(.72);pointer-events:none}
   .hero-action .trail{display:block}
   .about .wrap{grid-template-columns:minmax(0,38rem) minmax(0,1fr)}
   .about-heather{width:clamp(8rem,17vw,14rem)}
@@ -171,9 +189,9 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   *{transition:none!important}
 }
 /* mood selector */
-.mood-selector{position:relative;padding:clamp(3.25rem,5.5vw,5rem) 0 clamp(2.5rem,5vw,4rem)}
+.mood-selector{position:relative;padding:clamp(3.25rem,4.5vw,4.2rem) 0 clamp(2.5rem,5vw,4rem)}
 .selector-route{position:absolute;bottom:auto;top:0;left:max(1.15rem,calc(50% - 24rem));width:clamp(10rem,29vw,24rem);
-  height:clamp(3.1rem,5.25vw,4.75rem);color:var(--brass);opacity:.8;pointer-events:none}
+  height:clamp(3.1rem,4.3vw,4rem);color:var(--brass);opacity:.8;pointer-events:none}
 .selector-route path{vector-effect:non-scaling-stroke}
 .selector-route .route-compact{display:none}
 @media (max-width:40rem){
@@ -270,6 +288,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     <img class="hero-landscape" src="images/golden-moorland-1672.webp"
          srcset="images/golden-moorland-1040.webp 1040w, images/golden-moorland-1672.webp 1672w"
          sizes="(max-width: 47.99rem) 1040px, 100vw" width="1672" height="941" fetchpriority="high" alt="">
+    <img class="hero-spacecraft" src="images/illustrations/floating-hotel-spacecraft.webp" width="144" height="42" alt="">
     <div class="wrap">
       <div class="hero-copy">
         <h1 id="page-title">Grace Curtis</h1>
@@ -277,9 +296,9 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         <p class="origin">Science fiction, fantasy and a weakness for a good side quest.</p>
         <div class="hero-action">
           <a class="btn" href="#mood-selector">Find your next read <span class="chev" aria-hidden="true"></span></a>
-          <svg class="trail" viewBox="0 0 120 38" aria-hidden="true" focusable="false" fill="none">
-            <path class="dots" d="M3 28C24 28 28 11 46 20S78 31 105 11" stroke="#C29A6D" stroke-width="2"/>
-            <path d="m112 4 5 5-5 5-5-5z" stroke="#C29A6D" stroke-width="1.5"/>
+          <svg class="trail" viewBox="0 0 188 104" aria-hidden="true" focusable="false" fill="none">
+            <path class="dots" d="M3 8C21 11 36 3 55 7S86 27 84 48 61 71 79 91 92 110 61 124 62 149" stroke="#C29A6D" stroke-width="1.5"/>
+            <path class="hero-waypoint" d="m12 4 4 4-4 4-4-4z"/>
           </svg>
         </div>
       </div>
@@ -288,7 +307,10 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <img src="images/grace-curtis-portrait.webp" width="640" height="640" alt="Grace Curtis">
           <figcaption>© Nicky Ebbage 2022</figcaption>
         </figure>
-        <img class="hero-compass" src="images/illustrations/compass-heather.webp" width="320" height="320" alt="">
+        <div class="hero-portrait-details" aria-hidden="true">
+          <img class="hero-heather" src="images/illustrations/heather-sprig.webp" width="338" height="440" alt="">
+          <img class="hero-compass" src="images/illustrations/compass-heather.webp" width="320" height="320" alt="">
+        </div>
       </div>
     </div>
   </section>
