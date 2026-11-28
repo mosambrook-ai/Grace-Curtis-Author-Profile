@@ -140,9 +140,21 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 .mood-panel h2.keyboard-arrival:focus{text-decoration:underline;text-decoration-color:#987147;text-decoration-thickness:.08em;text-underline-offset:.15em}
 .mood-panel [hidden]{display:none}
 .mood-panel h2{font-size:clamp(1.9rem,4.7vw,3.65rem);font-weight:600;text-wrap:balance}
-.mood-decoration{position:absolute;z-index:-1;width:clamp(2.5rem,10%,6rem);height:auto;pointer-events:none}
-.mood-contours{top:0;left:0;color:#9b8ab4;opacity:.34}
-.mood-waypoint{bottom:0;right:0;color:#9a6c39;opacity:.66}
+.mood-decoration{position:absolute;z-index:-1;height:auto;pointer-events:none}
+.mood-contours{color:#9b8ab4;opacity:.72}
+.mood-contours-start{top:0;left:0;width:min(33%,15rem);
+  mask-image:linear-gradient(135deg,#000 18%,#000 42%,transparent 82%)}
+.mood-contours-end{bottom:0;right:0;width:min(38%,18rem);
+  mask-image:linear-gradient(315deg,#000 18%,#000 42%,transparent 82%)}
+.mood-edge-route{color:#9a6c39;opacity:.72}
+.mood-compass-route{top:0;right:0;width:min(29%,13rem)}
+.mood-return-route{bottom:0;left:0;width:min(26%,12rem)}
+.mood-waypoint{bottom:0;right:0;width:clamp(2.75rem,9%,4.5rem);opacity:.8}
+@media (max-width:44rem){
+  .mood-compass-route,.mood-return-route{display:none}
+  .mood-contours-start{width:min(34%,8.5rem)}
+  .mood-contours-end{width:min(40%,9.5rem)}
+}
 .mood-prompt,.mood-followup{text-align:center}
 .mood-followup h2{max-width:22ch;margin-inline:auto;font-size:clamp(1.65rem,4.1vw,3rem)}
 .mood-waypoint-marker{fill:var(--brass);stroke:#805422}
@@ -236,10 +248,27 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   <section class="mood-selector" id="mood-selector" aria-label="Book selector" tabindex="-1">
     <div class="wrap">
       <div class="mood-panel">
-        <svg class="mood-decoration mood-contours" viewBox="0 0 96 88" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
-          <path d="M0 83C30 78 8 54 37 49S44 14 71 12 94 0 94 0M0 69C22 63 8 45 30 40S37 10 60 7 74 0 74 0M0 55C14 51 8 36 23 31S29 6 48 0M0 41C8 37 7 26 16 21S22 4 34 0M0 25C6 19 13 10 20 0"/>
+        <svg class="mood-decoration mood-contours mood-contours-start" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+          <path id="mood-contour-lines" d="M-7 108C15 104 17 91 18 72S27 42 44 39 71 44 89 36 102 18 124 17 154 27 180 18 207 7 245 9
+          M-7 94C9 92 10 79 11 63S23 32 43 29 66 37 80 29 96 11 118 10 152 19 176 10 204-1 243 1
+          M-7 79C1 78 5 66 5 51S19 23 41 20 64 29 76 21 91 4 113 3 148 10 169 3 199-8 239-6
+          M-7 64C-2 60-2 51 0 40S16 14 39 12 60 21 72 13 86-3 107-4 143 3 163-4
+          M-7 49C-6 43-5 34-1 27S15 5 37 5 57 13 67 6 80-8 101-10"/>
         </svg>
-        <svg class="mood-decoration mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+        <svg class="mood-decoration mood-edge-route mood-compass-route" viewBox="0 0 208 54" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M1-3C15 18 32 22 52 18S87 4 110 12 136 37 153 38 185 30 211 44" stroke-linecap="round" stroke-dasharray="1 4"/>
+          <circle cx="52" cy="18" r="3.6" fill="var(--moon)"/>
+          <circle cx="153" cy="38" r="3.6" fill="var(--moon)"/>
+          <path d="m178 5 1.6 9.4 5.2-3.6-3.6 5.2 9.4 1.6-9.4 1.6 3.6 5.2-5.2-3.6-1.6 9.4-1.6-9.4-5.2 3.6 3.6-5.2-9.4-1.6 9.4-1.6-3.6-5.2 5.2 3.6z" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="mood-decoration mood-edge-route mood-return-route" viewBox="0 0 192 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M-4 3C11 5 18 15 22 29S41 51 63 46 96 30 121 44 146 63 192 65" stroke-linecap="round" stroke-dasharray="1 4"/>
+          <circle cx="63" cy="46" r="3.6" fill="var(--moon)"/>
+        </svg>
+        <svg class="mood-decoration mood-contours mood-contours-end" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+          <use href="#mood-contour-lines" transform="rotate(180 120 56.5)"/>
+        </svg>
+        <svg class="mood-decoration mood-edge-route mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M3 66C29 66 25 37 45 40S72 44 78 22L83 14" stroke-linecap="round" stroke-dasharray="1 4"/>
           <path class="mood-waypoint-marker" d="m83 10 4 4-4 4-4-4z"/>
         </svg>
