@@ -120,31 +120,52 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 .mood-panel{position:relative;isolation:isolate;overflow:hidden;max-width:50rem;margin:auto;padding:clamp(1.5rem,5vw,3.25rem);
   border:1px solid var(--brass);border-radius:1.4rem;background:var(--moon);color:var(--indigo)}
 .mood-panel :focus-visible{outline-color:var(--indigo)}
+.mood-panel h2:focus{outline:none}
+.mood-panel h2.keyboard-arrival:focus{text-decoration:underline;text-decoration-color:#987147;text-decoration-thickness:.08em;text-underline-offset:.15em}
 .mood-panel [hidden]{display:none}
 .mood-panel h2{font-size:clamp(1.9rem,4.7vw,3.65rem);font-weight:600;text-wrap:balance}
 .mood-decoration{position:absolute;z-index:-1;width:clamp(2.5rem,10%,6rem);height:auto;pointer-events:none}
 .mood-contours{top:0;left:0;color:#9b8ab4;opacity:.34}
 .mood-waypoint{bottom:0;right:0;color:#9a6c39;opacity:.66}
-.mood-prompt{text-align:center}
+.mood-prompt,.mood-followup{text-align:center}
+.mood-followup h2{max-width:22ch;margin-inline:auto;font-size:clamp(1.65rem,4.1vw,3rem)}
+.mood-waypoint-marker{fill:var(--brass);stroke:#805422}
+@media (prefers-reduced-motion:no-preference){
+  .mood-panel:has(.mood-result:not([hidden])) .mood-waypoint-marker{animation:mood-waypoint-arrive .46s ease-out}
+}
+@keyframes mood-waypoint-arrive{
+  0%{transform:translate(-19px,25px)}
+  45%{transform:translate(-10px,20px)}
+  75%{transform:translate(-5px,8px)}
+  100%{transform:translate(0,0)}
+}
 .mood-options{display:grid;gap:.6rem;max-width:38rem;margin:1.35rem auto 0}
-.mood-option,.mood-reset{font:600 1rem/1.35 var(--sans);color:inherit;cursor:pointer}
+.mood-option,.mood-reset,.mood-help,.mood-back{font:600 1rem/1.35 var(--sans);color:inherit;cursor:pointer}
 .mood-option{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:.8rem;align-items:center;min-height:3.85rem;padding:.25rem .75rem;
   border:1px solid #987147;border-radius:.65rem;background:transparent;text-align:left}
 .mood-option:focus-visible{background:#e4dced}
 @media (hover:hover){.mood-option:hover{background:#e4dced}}
 .mood-option img{width:3.5rem;height:3.25rem;object-fit:contain}
+.mood-help,.mood-back{display:inline-block;min-height:2.75rem;padding:.5rem .85rem;margin-top:.85rem;
+  border:1px solid #987147;border-radius:.55rem;background:transparent}
 .mood-browse,.mood-reset{text-decoration:underline;text-underline-offset:.2em}
 .mood-browse{display:table;margin:1rem auto 0;font-weight:600}
 .mood-result{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(.75rem,3vw,2rem);align-items:center}
 .mood-result h2{font-size:clamp(1.65rem,3.5vw,2.8rem)}
 .mood-result-title{font:italic 600 clamp(2.3rem,6vw,4.6rem)/1.08 var(--serif);margin:.35rem 0 .7rem;overflow-wrap:anywhere}
+.mood-result-art{position:relative}
 .mood-result img{display:block;width:min(100%,15rem);height:auto;margin-inline:auto}
+.mood-result .mood-frontier-hat{position:absolute;inset:auto 0 0 auto;width:clamp(2.15rem,6vw,3.6rem);margin:0}
+.frontier-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.frontier-card-footer .pub{align-self:center}
+.frontier-ray-gun{display:block;width:2.4rem;height:1.65rem;object-fit:contain;margin-inline-start:auto}
 .mood-result .btn{line-height:1.3;border-radius:.55rem;margin-top:1rem}
 .mood-reset{display:block;padding:.6rem 0;border:0;background:transparent;margin-top:.3rem;text-align:left}
 .card:target{outline:2px solid var(--brass);outline-offset:5px}
 @media (max-width:36rem){
   .mood-result{grid-template-columns:minmax(0,1fr)}
   .mood-result img{width:min(100%,8rem)}
+  .mood-result-art{width:min(100%,12.5rem);justify-self:center}
   .mood-option{grid-template-columns:2.8rem minmax(0,1fr);gap:.55rem}
   .mood-option img{width:2.8rem}
 }
@@ -199,7 +220,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         </svg>
         <svg class="mood-decoration mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M3 66C29 66 25 37 45 40S72 44 78 22L83 14" stroke-linecap="round" stroke-dasharray="1 4"/>
-          <path d="m86 4 4 4-4 4-4-4z"/>
+          <path class="mood-waypoint-marker" d="m83 10 4 4-4 4-4-4z"/>
         </svg>
         <div class="mood-prompt">
           <h2>What are you in the mood for?</h2>
@@ -209,6 +230,17 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <button class="mood-option" type="button" data-book="frontier">A queer space western</button>
           <button class="mood-option" type="button" data-book="heavens-graveyard">A mystery buried in ancient ruins</button>
           </div>
+          <button class="mood-help" type="button" hidden>I’m torn. Help me choose</button>
+        </div>
+        <div class="mood-followup" hidden>
+          <h2 tabindex="-1">You’ve got an evening to get lost somewhere. Where are you going?</h2>
+          <div class="mood-options">
+            <button class="mood-option" type="button" data-book="idolfire">On a long road with someone I’m slowly falling for</button>
+            <button class="mood-option" type="button" data-book="floating-hotel">To the bar of a grand hotel where the staff know more than they’re letting on</button>
+            <button class="mood-option" type="button" data-book="frontier">Across a scorched frontier with a stranger and a long way to go</button>
+            <button class="mood-option" type="button" data-book="heavens-graveyard">Into a buried city I’ve been told to stay out of</button>
+          </div>
+          <button class="mood-back" type="button">Back to moods</button>
         </div>
         <div class="mood-result" hidden>
           <div>
@@ -218,7 +250,10 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
             <a class="btn mood-explore"></a>
             <button class="mood-reset" type="button">Pick another mood</button>
           </div>
-          <div class="mood-result-art"></div>
+          <div class="mood-result-art">
+            <div class="mood-result-illustration"></div>
+            <img class="mood-frontier-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy" hidden>
+          </div>
         </div>
         <a class="mood-browse" href="#books">Browse all four books</a>
       </div>
@@ -236,8 +271,11 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3>Frontier</h3></div>
           <p class="meta">Science fiction, 2023</p>
           <p class="hook">A queer space western on a climate-ravaged Earth.</p>
-          <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
-             aria-label="View at publisher: Frontier">View at publisher<span class="chev" aria-hidden="true"></span></a>
+          <div class="frontier-card-footer">
+            <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
+               aria-label="View at publisher: Frontier">View at publisher<span class="chev" aria-hidden="true"></span></a>
+            <img class="frontier-ray-gun" src="images/illustrations/frontier-ray-gun.webp" width="191" height="192" alt="" loading="lazy">
+          </div>
         </li>
         <li class="card" id="floating-hotel" tabindex="-1">
           <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
