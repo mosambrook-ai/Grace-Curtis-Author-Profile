@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grace Curtis | Science Fiction and Fantasy Author</title>
 <meta name="description" content="Grace Curtis writes queer science fiction and fantasy. Use the four-book reading guide to find your starting point, from Frontier to Heaven’s Graveyard.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Grace Curtis | Science Fiction and Fantasy Author">
+<meta property="og:description" content="Grace Curtis writes queer science fiction and fantasy. Use the four-book reading guide to find your starting point, from Frontier to Heaven’s Graveyard.">
+<meta property="og:url" content="https://mosambrook-ai.github.io/Grace-Curtis-Author-Profile/">
+<meta property="og:image" content="https://mosambrook-ai.github.io/Grace-Curtis-Author-Profile/images/grace-curtis-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grace Curtis, Worlds worth getting lost in, over a golden-hour sky and dry-stone wall on Northumbrian moorland.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grace Curtis | Science Fiction and Fantasy Author">
+<meta name="twitter:description" content="Grace Curtis writes queer science fiction and fantasy. Use the four-book reading guide to find your starting point, from Frontier to Heaven’s Graveyard.">
+<meta name="twitter:image" content="https://mosambrook-ai.github.io/Grace-Curtis-Author-Profile/images/grace-curtis-share.jpg">
+<meta name="twitter:image:alt" content="Grace Curtis, Worlds worth getting lost in, over a golden-hour sky and dry-stone wall on Northumbrian moorland.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191C32'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23C29A6D'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:"Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:400 600;font-display:swap}
@@ -70,6 +83,7 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .about .wrap{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr)}
 .about h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem}
 .about p{max-width:38rem;color:var(--moon)}
+.about .about-role{margin-top:.8rem}
 .portrait{margin:0;max-width:16rem}.portrait img{width:100%;height:auto;display:block}
 .links{margin:1.25rem 0 0;padding:0;list-style:none;color:var(--lav)}
 .links a{color:var(--lav);text-decoration-color:var(--brass);text-underline-offset:.25em}
@@ -77,7 +91,7 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 /* books */
 .books{padding-top:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
 .books h2{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.8rem,4vw,2.5rem)}
-.books .intro{color:var(--lav);margin:.65rem 0 1.5rem;max-width:36rem}
+.books .cards{margin-top:1.5rem}
 .cards{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1.25rem,3vw,2rem);grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{display:flex;flex-direction:column}
 .cover{aspect-ratio:2/3;width:100%;height:auto;border:1px solid var(--slate);display:block;object-fit:contain;background:var(--slate)}
@@ -91,6 +105,7 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .pub:hover .chev,.pub:focus-visible .chev{transform:rotate(45deg) translate(2px,-2px)}
 .pub:hover,.pub:focus-visible{border-bottom-width:2px}
 .world{margin-top:2rem;max-width:44rem;color:var(--lav);display:flex;gap:.8rem;align-items:baseline}
+.world a,.qa-answer a{text-decoration-color:var(--brass);text-underline-offset:.2em}
 .world .dia{transform:rotate(45deg) translateY(-1px)}
 .qa-note{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(194,154,109,.35);max-width:44rem}
 .qa-note h3{font-size:1.35rem;margin-bottom:.6rem}
@@ -101,7 +116,8 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .convo .contours{position:absolute;right:-2rem;top:0;height:auto;width:min(24%,16rem);opacity:.18;pointer-events:none}
 .convo .wrap{position:relative;max-width:69rem}
 .convo .convo-copy{max-width:38rem}
-.convo h2{font-size:clamp(2rem,4.5vw,3.35rem);margin-bottom:1rem}
+.convo h2{font-size:clamp(2rem,4.5vw,3.35rem);margin-bottom:.4rem}
+.convo-byline{color:var(--lav);font-size:.95rem;margin-bottom:1rem}
 .convo h3{font:500 clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--serif);margin-bottom:.8rem}
 .qa-entry{border-top:1px solid rgba(194,154,109,.55);margin-top:1.6rem;padding-top:1.45rem}
 .qa-answer{font-family:var(--sans);line-height:1.7}
@@ -113,7 +129,8 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
   .convo blockquote{margin:0;padding-left:1.25rem}
 }
 @media (max-width:36rem){
-  .convo{scroll-margin-top:2.5rem}
+  .convo,#books,#mood-selector,#about,.card h3{scroll-margin-top:2.5rem}
+  .hero-frame figcaption{padding:.45rem .4rem;font-size:.875rem}
   .convo .contours{width:5rem;opacity:.12}
 }
 
@@ -201,7 +218,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 .frontier-ray-gun{display:block;width:2.4rem;height:1.65rem;object-fit:contain;margin-inline-start:auto}
 .mood-result .btn{line-height:1.3;border-radius:.55rem;margin-top:1rem}
 .mood-reset{display:block;padding:.6rem 0;border:0;background:transparent;margin-top:.3rem;text-align:left}
-.card:target{outline:2px solid var(--brass);outline-offset:5px}
+.card:has(h3:target){outline:2px solid var(--brass);outline-offset:5px}
 @media (max-width:36rem){
   .mood-result{grid-template-columns:minmax(0,1fr)}
   .mood-result img{width:min(100%,8rem)}
@@ -213,15 +230,15 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 <script src="mood-selector.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#books">Skip to the reading guide</a>
+<a class="skip" href="#books">Skip to all four novels</a>
 
 <header class="site-header">
   <div class="wrap">
     <a class="wordmark" href="#top">Grace Curtis</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#books">Books</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#conversation">In conversation</a></li>
       </ul>
     </nav>
@@ -239,7 +256,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         <p class="sub">Worlds worth getting lost in</p>
         <p class="origin">Science fiction, fantasy and a weakness for a good side quest.</p>
         <div class="hero-action">
-          <a class="btn" href="#mood-selector">Explore the books <span class="chev" aria-hidden="true"></span></a>
+          <a class="btn" href="#mood-selector">Find your next read <span class="chev" aria-hidden="true"></span></a>
           <svg class="trail" viewBox="0 0 120 38" aria-hidden="true" focusable="false" fill="none">
             <path class="dots" d="M3 28C24 28 28 11 46 20S78 31 105 11" stroke="#C29A6D" stroke-width="2"/>
             <path d="m112 4 5 5-5 5-5-5z" stroke="#C29A6D" stroke-width="1.5"/>
@@ -323,13 +340,12 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 
   <section id="books" class="books" aria-labelledby="books-h" tabindex="-1">
     <div class="wrap">
-      <h2 id="books-h"><span class="dia" aria-hidden="true"></span>Where should I start?</h2>
-      <p class="intro">Four novels. Pick the one you’re in the mood for.</p>
+      <h2 id="books-h"><span class="dia" aria-hidden="true"></span>All four novels</h2>
 
       <ul class="cards" role="list">
-        <li class="card" id="frontier" tabindex="-1">
+        <li class="card">
           <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
-          <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3>Frontier</h3></div>
+          <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3 id="frontier" tabindex="-1">Frontier</h3></div>
           <p class="meta">Science fiction, 2023</p>
           <p class="hook">A queer space western on a climate-ravaged Earth.</p>
           <div class="frontier-card-footer">
@@ -338,25 +354,25 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
             <img class="frontier-ray-gun" src="images/illustrations/frontier-ray-gun.webp" width="191" height="192" alt="" loading="lazy">
           </div>
         </li>
-        <li class="card" id="floating-hotel" tabindex="-1">
+        <li class="card">
           <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
-          <div class="book-heading"><img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="" loading="lazy"><h3>Floating Hotel</h3></div>
+          <div class="book-heading"><img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="" loading="lazy"><h3 id="floating-hotel" tabindex="-1">Floating Hotel</h3></div>
           <p class="meta">Science fiction, 2024</p>
           <p class="hook">A cosy mystery aboard a drifting space hotel, with a found family at its heart.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/floating-hotel/9781529391688/"
              aria-label="View at publisher: Floating Hotel">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card" id="idolfire" tabindex="-1">
+        <li class="card">
           <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
-          <div class="book-heading"><img src="images/illustrations/idolfire.webp" width="192" height="192" alt="" loading="lazy"><h3>Idolfire</h3></div>
+          <div class="book-heading"><img src="images/illustrations/idolfire.webp" width="192" height="192" alt="" loading="lazy"><h3 id="idolfire" tabindex="-1">Idolfire</h3></div>
           <p class="meta">Fantasy, 2025</p>
           <p class="hook">Two women cross the ruins of an empire in this slow-burn sapphic fantasy.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/"
              aria-label="View at publisher: Idolfire">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card" id="heavens-graveyard" tabindex="-1">
+        <li class="card">
           <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
-          <div class="book-heading"><img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="" loading="lazy"><h3>Heaven’s Graveyard</h3></div>
+          <div class="book-heading"><img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="" loading="lazy"><h3 id="heavens-graveyard" tabindex="-1">Heaven’s Graveyard</h3></div>
           <p class="meta">Fantasy, 2026</p>
           <p class="hook">An archaeologist unearths a buried city in this sapphic fantasy mystery.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/heavens-graveyard/9781399730693/"
@@ -364,7 +380,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         </li>
       </ul>
 
-      <p class="world"><span class="dia" aria-hidden="true"></span><span><cite>Idolfire</cite> and <cite>Heaven’s Graveyard</cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
+      <p class="world"><span class="dia" aria-hidden="true"></span><span><cite><a href="#idolfire">Idolfire</a></cite> and <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
     </div>
   </section>
 
@@ -374,6 +390,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         <h2 id="about-h">About Grace</h2>
         <!-- BIO: edit here -->
         <p>Grace Curtis is a science fiction and fantasy author from Newcastle upon Tyne. Her four novels take readers from a climate-ravaged Earth to a hotel drifting through space and a city buried beneath the soil. She’s written about video games for Eurogamer and Edge, and away from her desk she’s often out hiking or climbing.</p>
+        <p class="about-role">Grace has worked at Future Friends as a Client Manager since February 2021. She supports game developers day to day, helping them with social media, PR, marketing and long-term strategy.</p>
         <!-- GAMES WRITING: add verified links, then uncomment
         <ul class="links" aria-label="Selected games writing">
           <li><a href="URL">Article title, Eurogamer</a></li>
@@ -396,6 +413,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     </svg>
     <div class="wrap">
       <h2 id="convo-h">A world worth walking through</h2>
+      <p class="convo-byline">Interview by Mollie Sambrook</p>
       <p class="convo-copy">A favourite walk with Grace Curtis comes with a murder story and, if you’re lucky, a waterfall. I asked her about the Cheviots, a small queer moment in <cite>Heaven’s Graveyard</cite> and the research rabbit hole she’s still waiting for someone to ask about.</p>
 
       <div class="qa-entry">
@@ -406,7 +424,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <div class="qa-entry">
         <h3 class="convo-copy">Is there a tiny queer moment in one of your books that you’re especially fond of, the sort of thing that would never make it into the blurb?</h3>
         <div class="qa-answer qa-answer-with-quote">
-          <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite>Heaven’s Graveyard</cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
+          <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
           <blockquote class="convo-copy"><p>Let us meditate together on the inherent lesbianism of the broad bean.</p></blockquote>
         </div>
       </div>

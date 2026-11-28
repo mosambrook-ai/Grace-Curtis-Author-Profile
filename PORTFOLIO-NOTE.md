@@ -7,3 +7,5 @@ The reading guide puts book discovery first, keeps the novels in publication ord
 The optional, mood-led reading guide is designed to help visitors choose a first Grace Curtis book. Test it with readers to see whether they can choose confidently and reach the book they want to explore.
 
 The original Grace Curtis interview has been received, prepared and published on the author site.
+
+I gave readers two clear routes into Grace’s catalogue, an illustrated recommendation and a direct path to all four novels.

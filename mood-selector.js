@@ -14,11 +14,12 @@ const explore = result.querySelector('.mood-explore');
 let returnFocus;
 
 const choices = Array.from(selector.querySelectorAll('button[data-book]'), button => {
-  const card = document.getElementById(button.dataset.book);
+  const title = document.getElementById(button.dataset.book);
+  const card = title?.closest('.card');
   return {
     button,
     card,
-    title: card?.querySelector('h3'),
+    title,
     hook: card?.querySelector('.hook'),
     artwork: card?.querySelector('.book-heading img'),
   };
@@ -40,7 +41,7 @@ function cloneArtwork(artwork) {
 }
 
 if (choices.every(({card, title, hook, artwork}) => card && title && hook && artwork)) {
-  for (const {button, card, title, hook, artwork} of choices) {
+  for (const {button, title, hook, artwork} of choices) {
     button.prepend(cloneArtwork(artwork));
 
     button.addEventListener('click', event => {
@@ -49,8 +50,8 @@ if (choices.every(({card, title, hook, artwork}) => card && title && hook && art
       resultHeading.setAttribute('aria-label', `Your next read: ${title.textContent}`);
       resultHook.textContent = hook.textContent;
       resultArtwork.replaceChildren(cloneArtwork(artwork));
-      frontierHat.hidden = card.id !== 'frontier';
-      explore.href = `#${card.id}`;
+      frontierHat.hidden = title.id !== 'frontier';
+      explore.href = `#${title.id}`;
       explore.textContent = `Explore ${title.textContent}`;
       showPanel(result);
       focusHeading(resultHeading, event);
