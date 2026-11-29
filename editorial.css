@@ -8,7 +8,7 @@
 }
 .book-world-art {
   aspect-ratio: 4 / 4.5;
-  padding: .9rem;
+  padding-block: .9rem;
   border: 1px solid var(--world-accent, var(--brass));
   border-radius: .55rem;
   background: var(--slate);
@@ -24,6 +24,7 @@
   z-index: -1;
   background: linear-gradient(180deg, transparent 22%, #191c3230 52%, #191c32cb 100%);
 }
+.book-world-art::after { background: rgb(25 28 50 / 15%); }
 .book-world-art .book-landscape, .mood-result-illustration .book-landscape {
   position: absolute;
   inset: 0;
@@ -34,9 +35,31 @@
   object-position: center 35%;
 }
 .book-world-art .cover, .mood-result-illustration .cover {
-  width: min(58%, 9.75rem);
   border-color: #efedf6a0;
   box-shadow: 0 .3rem 1rem #090b18b3;
+}
+.book-world-art .cover {
+  width: 63%;
+  aspect-ratio: auto;
+  background: transparent;
+  box-shadow: 0 .15rem .4rem #0a0c16a6, 0 .48rem 1.05rem #0a0c167a;
+}
+@media (min-width: 23.01rem) {
+  .book-world .book-heading { min-height: 2lh; font-size: 1.5rem; line-height: 1.12; }
+  .book-world h3 { line-height: inherit; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .book-world-art .cover { transition: transform .22s ease; }
+  .book-world-art::after { transition: opacity .22s ease; }
+  .book-world:hover .cover { transform: translateY(-.16rem); }
+  .book-world:hover .book-world-art::after { opacity: .8; }
+}
+.book-world .frontier-card-footer { position: relative; display: block; }
+.book-world .frontier-ray-gun {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: clamp(1rem,3vw,2.4rem);
+  pointer-events: none;
 }
 .art-credit { margin-top: 1.1rem; color: var(--lav); font-size: .88rem; }
 .mood-result-illustration {
@@ -54,34 +77,83 @@
   color: inherit;
   text-underline-offset: .2em;
 }
-.interview-world { display: grid; gap: 1rem; align-items: center; }
+/* Illustrated interview */
+.interview-world {
+  display: grid;
+  align-items: center;
+  gap: clamp(.9rem,2.3vw,1.65rem);
+  padding-block: clamp(1.5rem,4vw,2.8rem);
+}
+.interview-world:first-of-type { margin-top: 1.65rem; }
 .interview-topic {
-  margin-bottom: .5rem;
-  color: var(--brass);
-  font-size: .8rem;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .65rem;
+  color: var(--lav);
+  font-size: .75rem;
   font-weight: 700;
-  letter-spacing: .08em;
+  letter-spacing: .11em;
   text-transform: uppercase;
+}
+.interview-number {
+  color: var(--brass);
+  font: 500 1.1rem/1 var(--serif);
+  padding-inline-end: .65rem;
+  border-inline-end: 1px solid var(--brass);
 }
 .interview-world-art {
   display: block;
-  width: 100%;
+  justify-self: center;
+  width: min(100%, var(--art-width, 23rem));
   height: auto;
-  border-radius: .4rem;
-  border: 1px solid #c29a6d6e;
 }
-.interview-world .qa-answer-with-quote { display: block; }
-.interview-world blockquote { margin-top: 1rem; font-style: italic; }
+.interview-world--place { --art-width: 29rem; }
+.interview-world--botanical { --art-width: 16rem; }
+.interview-world--history { --art-width: 19rem; }
+.interview-pullquote {
+  display: grid;
+  justify-items: center;
+  grid-column: 1 / -1;
+  gap: .55rem;
+  margin: .35rem 0 0;
+  text-align: center;
+  color: var(--moon);
+}
+.interview-pullquote::before {
+  content: "";
+  width: min(36%,7rem);
+  height: 1px;
+  background: var(--brass);
+}
+.interview-pullquote blockquote {
+  margin: .45rem 0 0;
+  max-width: 29ch;
+  font: italic 400 clamp(1.65rem,3.4vw,3rem)/1.17 var(--serif);
+  text-wrap: balance;
+}
+.interview-pullquote figcaption {
+  color: var(--lav);
+  font-size: .73rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
 .interview-emphasis { color: #eee0ca; font: 500 1.12em/1.4 var(--serif); }
-@media (min-width: 55rem) {
-  .interview-world { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 4vw, 3.6rem); }
-  .interview-world:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .interview-world:nth-of-type(even) .interview-world-art { grid-row: 1; grid-column: 1; }
-  .interview-world:nth-of-type(even) .interview-world-copy { grid-column: 2; }
+@media (min-width: 49rem) {
+  .interview-world { grid-template-columns: minmax(0,1.18fr) minmax(0,1fr); }
+  .interview-world--place { gap: clamp(1.4rem,4vw,3.4rem); }
+  .interview-world--botanical { grid-template-columns: minmax(0,.62fr) minmax(0,1.38fr); }
+  .interview-world--botanical .interview-world-art { grid-area: 1 / 1; }
+  .interview-world--botanical .interview-world-copy { grid-area: 1 / 2; }
+  .interview-world--history .interview-world-art { justify-self: end; margin-inline-end: 8%; }
+}
+@media (max-width: 48.99rem) {
+  .interview-world-art { width: min(85%,var(--art-width,23rem)); }
+  .interview-world--botanical { --art-width: 11.5rem; }
+  .interview-world--history { --art-width: 13.5rem; }
 }
 @media (max-width: 36rem) {
-  .book-world-art { padding: .48rem; }
-  .book-world-art .cover { width: 61%; }
+  .book-world-art { padding-block: .48rem; }
   .mood-result-art { grid-row: 1; }
 }
 @keyframes destination-reveal {

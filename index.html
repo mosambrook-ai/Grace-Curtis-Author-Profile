@@ -109,7 +109,7 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 /* books */
 .books{padding-top:0;padding-bottom:clamp(2.5rem,5vw,4rem)}
 .books-header{position:relative;isolation:isolate;min-height:clamp(3.2rem,7vw,6rem);display:flex;align-items:center;gap:clamp(.55rem,2vw,1.4rem)}
-.gallery-hat{width:clamp(2.4rem,7vw,5.25rem);height:auto;flex:none}
+.gallery-compass{width:clamp(1.35rem,3vw,2.15rem);height:auto;flex:none;color:var(--brass)}
 .gallery-contours{position:absolute;right:0;top:0;height:100%;width:min(45%,26rem);z-index:-1;pointer-events:none;
   color:var(--lav);opacity:.37;mask-image:linear-gradient(270deg,#000 25%,transparent 90%)}
 .books h2{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.8rem,4vw,2.5rem)}
@@ -140,18 +140,10 @@ section{padding:clamp(3.5rem,8vw,6rem) 0}
 .convo .convo-copy{max-width:38rem}
 .convo h2{font-size:clamp(2rem,4.5vw,3.35rem);margin-bottom:.4rem}
 .convo-byline{color:var(--lav);font-size:.95rem;margin-bottom:1rem}
-.convo h3{font:500 clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--serif);margin-bottom:.8rem}
-.qa-entry{border-top:1px solid rgba(194,154,109,.55);margin-top:1.6rem;padding-top:1.45rem}
-.qa-answer{font-family:var(--sans);line-height:1.7}
+.convo h3{font:500 clamp(1.15rem,2vw,1.48rem)/1.35 var(--serif);margin-bottom:.8rem}
+.qa-entry{border-top:1px solid rgba(194,154,109,.42)}
+.qa-answer{font-family:var(--sans);line-height:1.75}
 .qa-answer strong{font-weight:700}
-.convo blockquote{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
-  gap:.7rem;margin:.85rem 0 0;padding:clamp(.85rem,2vw,1.35rem);border-inline-start:2px solid var(--brass);border-radius:.45rem;
-  background:#e6def2;color:var(--indigo);font:400 clamp(1.15rem,1.65vw,1.55rem)/1.35 var(--serif)}
-.quote-bean{display:block;width:clamp(2.65rem,5.5vw,4.6rem);height:auto}
-@media (min-width:55rem){
-  .qa-answer-with-quote{display:grid;grid-template-columns:minmax(0,38rem) minmax(0,21rem);gap:clamp(1.1rem,3vw,2.4rem);align-items:center}
-  .convo blockquote{margin:0}
-}
 @media (max-width:36rem){
   .convo,#books,#mood-selector,#about,.card h3{scroll-margin-top:2.5rem}
   .hero-frame figcaption{padding:.45rem .4rem;font-size:.875rem}
@@ -340,7 +332,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <path d="M1-3C15 18 32 22 52 18S87 4 110 12 136 37 153 38 185 30 211 44" stroke-linecap="round" stroke-dasharray="1 4"/>
           <circle cx="52" cy="18" r="3.6" fill="var(--moon)"/>
           <circle cx="153" cy="38" r="3.6" fill="var(--moon)"/>
-          <path d="m178 5 1.6 9.4 5.2-3.6-3.6 5.2 9.4 1.6-9.4 1.6 3.6 5.2-5.2-3.6-1.6 9.4-1.6-9.4-5.2 3.6 3.6-5.2-9.4-1.6 9.4-1.6-3.6-5.2 5.2 3.6z" fill="currentColor" stroke="none"/>
+          <path id="compass-star" d="m178 5 1.6 9.4 5.2-3.6-3.6 5.2 9.4 1.6-9.4 1.6 3.6 5.2-5.2-3.6-1.6 9.4-1.6-9.4-5.2 3.6 3.6-5.2-9.4-1.6 9.4-1.6-3.6-5.2 5.2 3.6z" fill="currentColor" stroke="none"/>
         </svg>
         <svg class="mood-decoration mood-edge-route mood-return-route" viewBox="0 0 192 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
           <path d="M-4 3C11 5 18 15 22 29S41 51 63 46 96 30 121 44 146 63 192 65" stroke-linecap="round" stroke-dasharray="1 4"/>
@@ -399,7 +391,9 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           <use href="#mood-contour-lines" transform="translate(240 0) scale(-1 1)"/>
         </svg>
         <h2 id="books-h"><span class="dia" aria-hidden="true"></span>All four novels</h2>
-        <img class="gallery-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy">
+        <svg class="gallery-compass" viewBox="164 4 28 28" width="28" height="28" aria-hidden="true" focusable="false" fill="currentColor">
+          <use href="#compass-star"/>
+        </svg>
       </div>
 
       <ul class="cards" role="list">
@@ -500,37 +494,35 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <p class="convo-byline">Interview by Mollie Sambrook</p>
       <p class="convo-copy">A favourite walk with Grace Curtis comes with a murder story and, if you’re lucky, a waterfall. I asked her about the Cheviots, a small queer moment in <cite>Heaven’s Graveyard</cite> and the research rabbit hole she’s still waiting for someone to ask about.</p>
 
-      <div class="qa-entry interview-world">
+      <div class="qa-entry interview-world interview-world--place">
         <div class="interview-world-copy">
-        <p class="interview-topic">The Places We Return To</p>
+        <p class="interview-topic"><span class="interview-number" aria-hidden="true">01</span> The Places We Return To</p>
         <h3 class="convo-copy">If you took me on a favourite walk, where would you make me stop, and what would you point out?</h3>
         <p class="qa-answer convo-copy"><strong>Grace:</strong> <span class="interview-emphasis">I’d take you up the side of a hill (sorry) in the Cheviots and show you Murder Cleugh</span>, named for an ’orrid murder that occurred there some 400 years ago. It was shocking enough to make the news at the time, but even more shockingly, the murderer got away with it (the victim was only a lower-class woman, after all). A small stone stands to mark the scene of the crime. &amp; then maybe I’d cheer you up and show you a waterfall.</p>
         </div>
-        <img class="interview-world-art" src="images/editorial/places-we-return-to.webp" width="760" height="359" alt="An engraved memorial stone and heather overlook a moorland waterfall." loading="lazy">
+        <img class="interview-world-art" src="images/editorial/moorland-engraving.webp" width="822" height="900" alt="Engraved hills, heather and a memorial stone beside a moorland waterfall." loading="lazy">
       </div>
 
-      <div class="qa-entry interview-world">
+      <div class="qa-entry interview-world interview-world--botanical">
         <div class="interview-world-copy">
-        <p class="interview-topic">The Little Things</p>
+        <p class="interview-topic"><span class="interview-number" aria-hidden="true">02</span> The Little Things</p>
         <h3 class="convo-copy">Is there a tiny queer moment in one of your books that you’re especially fond of, the sort of thing that would never make it into the blurb?</h3>
-        <div class="qa-answer qa-answer-with-quote">
-          <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
-          <blockquote class="convo-copy">
-            <p>“Let us meditate together on the inherent lesbianism of the broad bean.”</p>
-            <img class="quote-bean" src="images/illustrations/broad-bean-pod.webp" width="192" height="152" alt="" loading="lazy">
-          </blockquote>
+        <p class="qa-answer convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
         </div>
-        </div>
-        <img class="interview-world-art" src="images/editorial/the-little-things.webp" width="760" height="298" alt="An engraved broad bean pod opens among leaves and loose beans." loading="lazy">
+        <img class="interview-world-art" src="images/editorial/broad-bean-engraving.webp" width="650" height="900" alt="A full broad bean plant with pink flowers, curling vines and an open pod." loading="lazy">
+        <figure class="interview-pullquote">
+          <blockquote><p>“Let us meditate together on the inherent lesbianism of the broad bean.”</p></blockquote>
+          <figcaption>Grace Curtis</figcaption>
+        </figure>
       </div>
 
-      <div class="qa-entry interview-world">
+      <div class="qa-entry interview-world interview-world--history">
         <div class="interview-world-copy">
-        <p class="interview-topic">Down the Rabbit Hole</p>
+        <p class="interview-topic"><span class="interview-number" aria-hidden="true">03</span> Down the Rabbit Hole</p>
         <h3 class="convo-copy">What’s the most niche thing you’ve learned for a book that you’re still waiting for someone to ask you about?</h3>
         <p class="qa-answer convo-copy"><strong>Grace:</strong> I’m obsessed with the fact that the Spartan military had, as far as we can tell, a slightly below-average record of wins and losses in ancient Greek battles (even if you control for naval battles, which they were famously bad at). All that slavery, child abuse etc., just to have a totally average record. <span class="interview-emphasis">There really is <em>nothing</em> to admire about the Spartans.</span></p>
         </div>
-        <img class="interview-world-art" src="images/editorial/down-the-rabbit-hole.webp" width="760" height="335" alt="An ancient helmet, classical ruins and research notes on Sparta." loading="lazy">
+        <img class="interview-world-art" src="images/editorial/classical-engraving.webp" width="750" height="900" alt="A crested helmet rests against a broken classical column and an olive branch." loading="lazy">
       </div>
     </div>
   </section>
