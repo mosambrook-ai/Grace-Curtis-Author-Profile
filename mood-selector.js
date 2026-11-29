@@ -11,6 +11,7 @@ const resultHook = result.querySelector('.mood-result-hook');
 const resultArtwork = result.querySelector('.mood-result-illustration');
 const frontierHat = result.querySelector('.mood-frontier-hat');
 const explore = result.querySelector('.mood-explore');
+const publisher = result.querySelector('.mood-publisher');
 let returnFocus;
 
 const choices = Array.from(selector.querySelectorAll('button[data-book]'), button => {
@@ -22,6 +23,9 @@ const choices = Array.from(selector.querySelectorAll('button[data-book]'), butto
     title,
     hook: card?.querySelector('.hook'),
     artwork: card?.querySelector('.book-heading img'),
+    landscape: card?.querySelector('.book-landscape'),
+    cover: card?.querySelector('.cover'),
+    publisherLink: card?.querySelector('.pub'),
   };
 });
 
@@ -40,8 +44,9 @@ function cloneArtwork(artwork) {
   return illustration;
 }
 
-if (choices.every(({card, title, hook, artwork}) => card && title && hook && artwork)) {
-  for (const {button, title, hook, artwork} of choices) {
+if (choices.every(({title, hook, artwork, landscape, cover, publisherLink}) =>
+  title && hook && artwork && landscape && cover && publisherLink)) {
+  for (const {button, title, hook, artwork, landscape, cover, publisherLink} of choices) {
     button.prepend(cloneArtwork(artwork));
 
     button.addEventListener('click', event => {
@@ -49,7 +54,12 @@ if (choices.every(({card, title, hook, artwork}) => card && title && hook && art
       resultTitle.textContent = title.textContent;
       resultHeading.setAttribute('aria-label', `Your next read: ${title.textContent}`);
       resultHook.textContent = hook.textContent;
-      resultArtwork.replaceChildren(cloneArtwork(artwork));
+      const destination = cloneArtwork(landscape);
+      destination.sizes = '(max-width: 36rem) 200px, 340px';
+      resultArtwork.replaceChildren(destination, cloneArtwork(cover));
+      publisher.href = publisherLink.href;
+      publisher.textContent = 'View at publisher';
+      publisher.setAttribute('aria-label', publisherLink.getAttribute('aria-label'));
       frontierHat.hidden = title.id !== 'frontier';
       explore.href = `#${title.id}`;
       explore.textContent = `Explore ${title.textContent}`;

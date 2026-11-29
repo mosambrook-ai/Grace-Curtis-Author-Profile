@@ -266,6 +266,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 }
 </style>
 <script src="mood-selector.js" defer></script>
+<link rel="stylesheet" href="editorial.css">
 </head>
 <body>
 <a class="skip" href="#books">Skip to all four novels</a>
@@ -378,6 +379,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
             <p class="mood-result-title"></p>
             <p class="mood-result-hook"></p>
             <a class="btn mood-explore"></a>
+            <a class="mood-publisher"></a>
             <button class="mood-reset" type="button">Pick another mood</button>
           </div>
           <div class="mood-result-art">
@@ -401,8 +403,14 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       </div>
 
       <ul class="cards" role="list">
-        <li class="card">
-          <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
+        <li class="card book-world book-world--frontier">
+          <div class="book-world-art">
+            <img class="book-landscape" src="images/editorial/frontier-360.webp"
+                 srcset="images/editorial/frontier-360.webp 360w, images/editorial/frontier-640.webp 640w"
+                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
+                 width="360" height="450" alt="A lone traveller overlooks a distant settlement on copper-coloured plains." loading="lazy">
+            <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
+          </div>
           <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3 id="frontier" tabindex="-1">Frontier</h3></div>
           <p class="meta">Science fiction, 2023</p>
           <p class="hook">A queer space western on a climate-ravaged Earth.</p>
@@ -412,24 +420,42 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
             <img class="frontier-ray-gun" src="images/illustrations/frontier-ray-gun.webp" width="191" height="192" alt="" loading="lazy">
           </div>
         </li>
-        <li class="card">
-          <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
+        <li class="card book-world book-world--floating-hotel">
+          <div class="book-world-art">
+            <img class="book-landscape" src="images/editorial/floating-hotel-360.webp"
+                 srcset="images/editorial/floating-hotel-360.webp 360w, images/editorial/floating-hotel-640.webp 640w"
+                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
+                 width="360" height="450" alt="A warmly lit hotel hangs above a planet in a field of stars." loading="lazy">
+            <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
+          </div>
           <div class="book-heading"><img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="" loading="lazy"><h3 id="floating-hotel" tabindex="-1">Floating Hotel</h3></div>
           <p class="meta">Science fiction, 2024</p>
           <p class="hook">A cosy mystery aboard a drifting space hotel, with a found family at its heart.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/floating-hotel/9781529391688/"
              aria-label="View at publisher: Floating Hotel">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card">
-          <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
+        <li class="card book-world book-world--idolfire">
+          <div class="book-world-art">
+            <img class="book-landscape" src="images/editorial/idolfire-360.webp"
+                 srcset="images/editorial/idolfire-360.webp 360w, images/editorial/idolfire-640.webp 640w"
+                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
+                 width="360" height="450" alt="Two travellers follow a winding path towards moonlit ruins." loading="lazy">
+            <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
+          </div>
           <div class="book-heading"><img src="images/illustrations/idolfire.webp" width="192" height="192" alt="" loading="lazy"><h3 id="idolfire" tabindex="-1">Idolfire</h3></div>
           <p class="meta">Fantasy, 2025</p>
           <p class="hook">Two women cross the ruins of an empire in this slow-burn sapphic fantasy.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/"
              aria-label="View at publisher: Idolfire">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card">
-          <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
+        <li class="card book-world book-world--heavens-graveyard">
+          <div class="book-world-art">
+            <img class="book-landscape" src="images/editorial/heavens-graveyard-360.webp"
+                 srcset="images/editorial/heavens-graveyard-360.webp 360w, images/editorial/heavens-graveyard-640.webp 640w"
+                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
+                 width="360" height="450" alt="A lantern-lit arch opens onto a buried city." loading="lazy">
+            <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
+          </div>
           <div class="book-heading"><img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="" loading="lazy"><h3 id="heavens-graveyard" tabindex="-1">Heaven’s Graveyard</h3></div>
           <p class="meta">Fantasy, 2026</p>
           <p class="hook">An archaeologist unearths a buried city in this sapphic fantasy mystery.</p>
@@ -438,6 +464,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         </li>
       </ul>
 
+      <p class="art-credit">The landscape illustrations are AI-assisted interpretations of the novels.</p>
       <p class="world"><span class="dia" aria-hidden="true"></span><span><cite><a href="#idolfire">Idolfire</a></cite> and <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
     </div>
   </section>
@@ -473,12 +500,18 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       <p class="convo-byline">Interview by Mollie Sambrook</p>
       <p class="convo-copy">A favourite walk with Grace Curtis comes with a murder story and, if you’re lucky, a waterfall. I asked her about the Cheviots, a small queer moment in <cite>Heaven’s Graveyard</cite> and the research rabbit hole she’s still waiting for someone to ask about.</p>
 
-      <div class="qa-entry">
+      <div class="qa-entry interview-world">
+        <div class="interview-world-copy">
+        <p class="interview-topic">The Places We Return To</p>
         <h3 class="convo-copy">If you took me on a favourite walk, where would you make me stop, and what would you point out?</h3>
-        <p class="qa-answer convo-copy"><strong>Grace:</strong> I’d take you up the side of a hill (sorry) in the Cheviots and show you Murder Cleugh, named for an ’orrid murder that occurred there some 400 years ago. It was shocking enough to make the news at the time, but even more shockingly, the murderer got away with it (the victim was only a lower-class woman, after all). A small stone stands to mark the scene of the crime. &amp; then maybe I’d cheer you up and show you a waterfall.</p>
+        <p class="qa-answer convo-copy"><strong>Grace:</strong> <span class="interview-emphasis">I’d take you up the side of a hill (sorry) in the Cheviots and show you Murder Cleugh</span>, named for an ’orrid murder that occurred there some 400 years ago. It was shocking enough to make the news at the time, but even more shockingly, the murderer got away with it (the victim was only a lower-class woman, after all). A small stone stands to mark the scene of the crime. &amp; then maybe I’d cheer you up and show you a waterfall.</p>
+        </div>
+        <img class="interview-world-art" src="images/editorial/places-we-return-to.webp" width="760" height="359" alt="An engraved memorial stone and heather overlook a moorland waterfall." loading="lazy">
       </div>
 
-      <div class="qa-entry">
+      <div class="qa-entry interview-world">
+        <div class="interview-world-copy">
+        <p class="interview-topic">The Little Things</p>
         <h3 class="convo-copy">Is there a tiny queer moment in one of your books that you’re especially fond of, the sort of thing that would never make it into the blurb?</h3>
         <div class="qa-answer qa-answer-with-quote">
           <p class="convo-copy"><strong>Grace:</strong> Without giving too much away, there’s a moment in <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> where someone describes another character shelling peas in the most down-bad way possible. I remain very happy with it (and think about it every time I’m shelling peas).</p>
@@ -487,11 +520,17 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
             <img class="quote-bean" src="images/illustrations/broad-bean-pod.webp" width="192" height="152" alt="" loading="lazy">
           </blockquote>
         </div>
+        </div>
+        <img class="interview-world-art" src="images/editorial/the-little-things.webp" width="760" height="298" alt="An engraved broad bean pod opens among leaves and loose beans." loading="lazy">
       </div>
 
-      <div class="qa-entry">
+      <div class="qa-entry interview-world">
+        <div class="interview-world-copy">
+        <p class="interview-topic">Down the Rabbit Hole</p>
         <h3 class="convo-copy">What’s the most niche thing you’ve learned for a book that you’re still waiting for someone to ask you about?</h3>
-        <p class="qa-answer convo-copy"><strong>Grace:</strong> I’m obsessed with the fact that the Spartan military had, as far as we can tell, a slightly below-average record of wins and losses in ancient Greek battles (even if you control for naval battles, which they were famously bad at). All that slavery, child abuse etc., just to have a totally average record. There really is <em>nothing</em> to admire about the Spartans.</p>
+        <p class="qa-answer convo-copy"><strong>Grace:</strong> I’m obsessed with the fact that the Spartan military had, as far as we can tell, a slightly below-average record of wins and losses in ancient Greek battles (even if you control for naval battles, which they were famously bad at). All that slavery, child abuse etc., just to have a totally average record. <span class="interview-emphasis">There really is <em>nothing</em> to admire about the Spartans.</span></p>
+        </div>
+        <img class="interview-world-art" src="images/editorial/down-the-rabbit-hole.webp" width="760" height="335" alt="An ancient helmet, classical ruins and research notes on Sparta." loading="lazy">
       </div>
     </div>
   </section>

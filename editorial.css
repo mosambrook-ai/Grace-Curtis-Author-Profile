@@ -1,0 +1,93 @@
+.book-world-art, .mood-result-illustration {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  min-width: 0;
+}
+.book-world-art {
+  aspect-ratio: 4 / 4.5;
+  padding: .9rem;
+  border: 1px solid var(--world-accent, var(--brass));
+  border-radius: .55rem;
+  background: var(--slate);
+}
+.book-world--frontier { --world-accent: #c78763; }
+.book-world--floating-hotel { --world-accent: #c9a477; }
+.book-world--idolfire { --world-accent: #b99ab9; }
+.book-world--heavens-graveyard { --world-accent: #76ada8; }
+.book-world-art::after, .mood-result-illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 22%, #191c3230 52%, #191c32cb 100%);
+}
+.book-world-art .book-landscape, .mood-result-illustration .book-landscape {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.book-world-art .cover, .mood-result-illustration .cover {
+  width: min(58%, 9.75rem);
+  border-color: #efedf6a0;
+  box-shadow: 0 .3rem 1rem #090b18b3;
+}
+.art-credit { margin-top: 1.1rem; color: var(--lav); font-size: .88rem; }
+.mood-result-illustration {
+  width: 100%;
+  aspect-ratio: 4 / 4.25;
+  border-radius: .6rem;
+  padding: .75rem;
+  background: var(--indigo);
+}
+.mood-result-illustration .cover { width: min(53%, 8rem); }
+.mood-publisher {
+  display: block;
+  width: fit-content;
+  margin-top: .7rem;
+  color: inherit;
+  text-underline-offset: .2em;
+}
+.interview-world { display: grid; gap: 1rem; align-items: center; }
+.interview-topic {
+  margin-bottom: .5rem;
+  color: var(--brass);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.interview-world-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+  border: 1px solid #c29a6d6e;
+}
+.interview-world .qa-answer-with-quote { display: block; }
+.interview-world blockquote { margin-top: 1rem; font-style: italic; }
+.interview-emphasis { color: #eee0ca; font: 500 1.12em/1.4 var(--serif); }
+@media (min-width: 55rem) {
+  .interview-world { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 4vw, 3.6rem); }
+  .interview-world:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .interview-world:nth-of-type(even) .interview-world-art { grid-row: 1; grid-column: 1; }
+  .interview-world:nth-of-type(even) .interview-world-copy { grid-column: 2; }
+}
+@media (max-width: 36rem) {
+  .book-world-art { padding: .48rem; }
+  .book-world-art .cover { width: 61%; }
+  .mood-result-art { grid-row: 1; }
+}
+@keyframes destination-reveal {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mood-result:not([hidden]) .mood-result-illustration { animation: destination-reveal .26s ease-out; }
+}
