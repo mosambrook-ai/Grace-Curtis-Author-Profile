@@ -323,108 +323,131 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     </div>
   </section>
 
-  <section class="mood-selector" id="mood-selector" aria-label="Book selector" tabindex="-1">
-    <svg class="selector-route" viewBox="0 0 384 76" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35">
-      <g class="route-wide">
-        <path d="M117-4C138 12 91 24 106 35S182 21 199 37 199 54 228 62" stroke-dasharray="1 5" stroke-linecap="round"/>
-        <path d="m228 57 5 5-5 5-5-5z" fill="currentColor"/>
-      </g>
-      <g class="route-compact">
-        <path d="M21-3C35 17 135 10 138 27S67 36 90 51 190 44 241 62" stroke-dasharray="1 5" stroke-linecap="round"/>
-        <path d="m241 57 14 5-14 5-14-5z" fill="currentColor"/>
-      </g>
-    </svg>
-    <div class="wrap">
-      <div class="mood-panel">
-        <svg class="mood-decoration mood-contours mood-contours-start" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
-          <path id="mood-contour-lines" d="M-7 108C15 104 17 91 18 72S27 42 44 39 71 44 89 36 102 18 124 17 154 27 180 18 207 7 245 9
-          M-7 94C9 92 10 79 11 63S23 32 43 29 66 37 80 29 96 11 118 10 152 19 176 10 204-1 243 1
-          M-7 79C1 78 5 66 5 51S19 23 41 20 64 29 76 21 91 4 113 3 148 10 169 3 199-8 239-6
-          M-7 64C-2 60-2 51 0 40S16 14 39 12 60 21 72 13 86-3 107-4 143 3 163-4
-          M-7 49C-6 43-5 34-1 27S15 5 37 5 57 13 67 6 80-8 101-10"/>
-        </svg>
-        <svg class="mood-decoration mood-edge-route mood-compass-route" viewBox="0 0 208 54" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M1-3C15 18 32 22 52 18S87 4 110 12 136 37 153 38 185 30 211 44" stroke-linecap="round" stroke-dasharray="1 4"/>
-          <circle cx="52" cy="18" r="3.6" fill="var(--moon)"/>
-          <circle cx="153" cy="38" r="3.6" fill="var(--moon)"/>
-          <path id="compass-star" d="m178 5 1.6 9.4 5.2-3.6-3.6 5.2 9.4 1.6-9.4 1.6 3.6 5.2-5.2-3.6-1.6 9.4-1.6-9.4-5.2 3.6 3.6-5.2-9.4-1.6 9.4-1.6-3.6-5.2 5.2 3.6z" fill="currentColor" stroke="none"/>
-        </svg>
-        <svg class="mood-decoration mood-edge-route mood-return-route" viewBox="0 0 192 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
-          <path d="M-4 3C11 5 18 15 22 29S41 51 63 46 96 30 121 44 146 63 192 65" stroke-linecap="round" stroke-dasharray="1 4"/>
-          <circle cx="63" cy="46" r="3.6" fill="var(--moon)"/>
-        </svg>
-        <svg class="mood-decoration mood-contours mood-contours-end" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
-          <use href="#mood-contour-lines" transform="rotate(180 120 56.5)"/>
-        </svg>
-        <svg class="mood-decoration mood-edge-route mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
-          <path d="M3 66C29 66 25 37 45 40S72 44 78 22L83 14" stroke-linecap="round" stroke-dasharray="1 4"/>
-          <path class="mood-waypoint-marker" d="m83 10 4 4-4 4-4-4z"/>
-        </svg>
-        <div class="mood-prompt">
-          <h2>What are you in the mood for?</h2>
-          <div class="mood-options" hidden>
-          <button class="mood-option" type="button" data-book="idolfire">A slow-burn sapphic romance</button>
-          <button class="mood-option" type="button" data-book="floating-hotel">A cosy mystery in space</button>
-          <button class="mood-option" type="button" data-book="frontier">A queer space western</button>
-          <button class="mood-option" type="button" data-book="heavens-graveyard">A mystery buried in ancient ruins</button>
+  <div class="discovery-row wrap">
+    <section class="mood-selector" id="mood-selector" aria-label="Book selector" tabindex="-1">
+      <svg class="selector-route" viewBox="0 0 384 76" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35">
+        <g class="route-wide">
+          <path d="M117-4C138 12 91 24 106 35S182 21 199 37 199 54 228 62" stroke-dasharray="1 5" stroke-linecap="round"/>
+          <path d="m228 57 5 5-5 5-5-5z" fill="currentColor"/>
+        </g>
+        <g class="route-compact">
+          <path d="M21-3C35 17 135 10 138 27S67 36 90 51 190 44 241 62" stroke-dasharray="1 5" stroke-linecap="round"/>
+          <path d="m241 57 14 5-14 5-14-5z" fill="currentColor"/>
+        </g>
+      </svg>
+      <div class="wrap">
+        <div class="mood-panel">
+          <svg class="mood-decoration mood-contours mood-contours-start" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+            <path id="mood-contour-lines" d="M-7 108C15 104 17 91 18 72S27 42 44 39 71 44 89 36 102 18 124 17 154 27 180 18 207 7 245 9
+            M-7 94C9 92 10 79 11 63S23 32 43 29 66 37 80 29 96 11 118 10 152 19 176 10 204-1 243 1
+            M-7 79C1 78 5 66 5 51S19 23 41 20 64 29 76 21 91 4 113 3 148 10 169 3 199-8 239-6
+            M-7 64C-2 60-2 51 0 40S16 14 39 12 60 21 72 13 86-3 107-4 143 3 163-4
+            M-7 49C-6 43-5 34-1 27S15 5 37 5 57 13 67 6 80-8 101-10"/>
+          </svg>
+          <svg class="mood-decoration mood-edge-route mood-compass-route" viewBox="0 0 208 54" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M1-3C15 18 32 22 52 18S87 4 110 12 136 37 153 38 185 30 211 44" stroke-linecap="round" stroke-dasharray="1 4"/>
+            <circle cx="52" cy="18" r="3.6" fill="var(--moon)"/>
+            <circle cx="153" cy="38" r="3.6" fill="var(--moon)"/>
+            <path id="compass-star" d="m178 5 1.6 9.4 5.2-3.6-3.6 5.2 9.4 1.6-9.4 1.6 3.6 5.2-5.2-3.6-1.6 9.4-1.6-9.4-5.2 3.6 3.6-5.2-9.4-1.6 9.4-1.6-3.6-5.2 5.2 3.6z" fill="currentColor" stroke="none"/>
+          </svg>
+          <svg class="mood-decoration mood-edge-route mood-return-route" viewBox="0 0 192 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M-4 3C11 5 18 15 22 29S41 51 63 46 96 30 121 44 146 63 192 65" stroke-linecap="round" stroke-dasharray="1 4"/>
+            <circle cx="63" cy="46" r="3.6" fill="var(--moon)"/>
+          </svg>
+          <svg class="mood-decoration mood-contours mood-contours-end" viewBox="0 0 240 113" aria-hidden="true" focusable="false" fill="none" stroke="currentColor">
+            <use href="#mood-contour-lines" transform="rotate(180 120 56.5)"/>
+          </svg>
+          <svg class="mood-decoration mood-edge-route mood-waypoint" viewBox="0 0 96 68" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 66C29 66 25 37 45 40S72 44 78 22L83 14" stroke-linecap="round" stroke-dasharray="1 4"/>
+            <path class="mood-waypoint-marker" d="m83 10 4 4-4 4-4-4z"/>
+          </svg>
+          <div class="mood-prompt">
+            <h2>What are you in the mood for?</h2>
+            <div class="mood-options" hidden>
+            <button class="mood-option" type="button" data-book="idolfire">A slow-burn sapphic romance</button>
+            <button class="mood-option" type="button" data-book="floating-hotel">A cosy mystery in space</button>
+            <button class="mood-option" type="button" data-book="frontier">A queer space western</button>
+            <button class="mood-option" type="button" data-book="heavens-graveyard">A mystery buried in ancient ruins</button>
+            </div>
+            <button class="mood-help" type="button" hidden>I’m torn. Help me choose</button>
           </div>
-          <button class="mood-help" type="button" hidden>I’m torn. Help me choose</button>
+          <div class="mood-followup" hidden>
+            <h2 tabindex="-1">You’ve got an evening to get lost somewhere. Where are you going?</h2>
+            <div class="mood-options">
+              <button class="mood-option" type="button" data-book="idolfire">On a long road with someone I’m slowly falling for</button>
+              <button class="mood-option" type="button" data-book="floating-hotel">To the bar of a grand hotel where the staff know more than they’re letting on</button>
+              <button class="mood-option" type="button" data-book="frontier">Across a scorched frontier with a stranger and a long way to go</button>
+              <button class="mood-option" type="button" data-book="heavens-graveyard">Into a buried city I’ve been told to stay out of</button>
+            </div>
+            <button class="mood-back" type="button">Back to moods</button>
+          </div>
+          <template id="mood-artwork">
+            <div data-book="frontier">
+              <img src="images/illustrations/frontier.webp" width="192" height="192" alt="">
+              <img class="book-landscape" src="images/editorial/frontier-360.webp"
+                   srcset="images/editorial/frontier-360.webp 360w, images/editorial/frontier-640.webp 640w"
+                   width="360" height="450" alt="A lone traveller overlooks a distant settlement on copper-coloured plains.">
+            </div>
+            <div data-book="floating-hotel">
+              <img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="">
+              <img class="book-landscape" src="images/editorial/floating-hotel-360.webp"
+                   srcset="images/editorial/floating-hotel-360.webp 360w, images/editorial/floating-hotel-640.webp 640w"
+                   width="360" height="450" alt="A warmly lit hotel hangs above a planet in a field of stars.">
+            </div>
+            <div data-book="idolfire">
+              <img src="images/illustrations/idolfire.webp" width="192" height="192" alt="">
+              <img class="book-landscape" src="images/editorial/idolfire-360.webp"
+                   srcset="images/editorial/idolfire-360.webp 360w, images/editorial/idolfire-640.webp 640w"
+                   width="360" height="450" alt="Two travellers follow a winding path towards moonlit ruins.">
+            </div>
+            <div data-book="heavens-graveyard">
+              <img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="">
+              <img class="book-landscape" src="images/editorial/heavens-graveyard-360.webp"
+                   srcset="images/editorial/heavens-graveyard-360.webp 360w, images/editorial/heavens-graveyard-640.webp 640w"
+                   width="360" height="450" alt="A lantern-lit arch opens onto a buried city.">
+            </div>
+          </template>
+          <div class="mood-result" hidden>
+            <div>
+              <h2 tabindex="-1">Your next read</h2>
+              <p class="mood-result-title"></p>
+              <p class="mood-result-hook"></p>
+              <a class="btn mood-explore"></a>
+              <a class="mood-publisher"></a>
+              <button class="mood-reset" type="button">Pick another mood</button>
+            </div>
+            <div class="mood-result-art">
+              <div class="mood-result-illustration"></div>
+              <p class="art-credit">AI-assisted illustration</p>
+              <img class="mood-frontier-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy" hidden>
+            </div>
+          </div>
+          <a class="mood-browse" href="#books">Browse all four books</a>
         </div>
-        <div class="mood-followup" hidden>
-          <h2 tabindex="-1">You’ve got an evening to get lost somewhere. Where are you going?</h2>
-          <div class="mood-options">
-            <button class="mood-option" type="button" data-book="idolfire">On a long road with someone I’m slowly falling for</button>
-            <button class="mood-option" type="button" data-book="floating-hotel">To the bar of a grand hotel where the staff know more than they’re letting on</button>
-            <button class="mood-option" type="button" data-book="frontier">Across a scorched frontier with a stranger and a long way to go</button>
-            <button class="mood-option" type="button" data-book="heavens-graveyard">Into a buried city I’ve been told to stay out of</button>
-          </div>
-          <button class="mood-back" type="button">Back to moods</button>
-        </div>
-        <template id="mood-artwork">
-          <div data-book="frontier">
-            <img src="images/illustrations/frontier.webp" width="192" height="192" alt="">
-            <img class="book-landscape" src="images/editorial/frontier-360.webp"
-                 srcset="images/editorial/frontier-360.webp 360w, images/editorial/frontier-640.webp 640w"
-                 width="360" height="450" alt="A lone traveller overlooks a distant settlement on copper-coloured plains.">
-          </div>
-          <div data-book="floating-hotel">
-            <img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="">
-            <img class="book-landscape" src="images/editorial/floating-hotel-360.webp"
-                 srcset="images/editorial/floating-hotel-360.webp 360w, images/editorial/floating-hotel-640.webp 640w"
-                 width="360" height="450" alt="A warmly lit hotel hangs above a planet in a field of stars.">
-          </div>
-          <div data-book="idolfire">
-            <img src="images/illustrations/idolfire.webp" width="192" height="192" alt="">
-            <img class="book-landscape" src="images/editorial/idolfire-360.webp"
-                 srcset="images/editorial/idolfire-360.webp 360w, images/editorial/idolfire-640.webp 640w"
-                 width="360" height="450" alt="Two travellers follow a winding path towards moonlit ruins.">
-          </div>
-          <div data-book="heavens-graveyard">
-            <img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="">
-            <img class="book-landscape" src="images/editorial/heavens-graveyard-360.webp"
-                 srcset="images/editorial/heavens-graveyard-360.webp 360w, images/editorial/heavens-graveyard-640.webp 640w"
-                 width="360" height="450" alt="A lantern-lit arch opens onto a buried city.">
-          </div>
-        </template>
-        <div class="mood-result" hidden>
-          <div>
-            <h2 tabindex="-1">Your next read</h2>
-            <p class="mood-result-title"></p>
-            <p class="mood-result-hook"></p>
-            <a class="btn mood-explore"></a>
-            <a class="mood-publisher"></a>
-            <button class="mood-reset" type="button">Pick another mood</button>
-          </div>
-          <div class="mood-result-art">
-            <div class="mood-result-illustration"></div>
-            <p class="art-credit">AI-assisted illustration</p>
-            <img class="mood-frontier-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy" hidden>
-          </div>
-        </div>
-        <a class="mood-browse" href="#books">Browse all four books</a>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-h" tabindex="-1">
+      <div class="wrap">
+        <div>
+          <img class="about-heather" src="images/illustrations/heather-sprig.webp" width="338" height="440" alt="" loading="lazy">
+          <h2 id="about-h">About Grace</h2>
+          <!-- BIO: edit here -->
+          <p>Grace Curtis is a science fiction and fantasy author from Newcastle upon Tyne. Her four novels take readers from a climate-ravaged Earth to a hotel drifting through space and a city buried beneath the soil. She’s written about video games for Eurogamer and Edge, and away from her desk she’s often out hiking or climbing.</p>
+          <p class="about-role">Grace has worked at Future Friends as a Client Manager since February 2021. She supports game developers day to day, helping them with social media, PR, marketing and long-term strategy.</p>
+          <!-- GAMES WRITING: add verified links, then uncomment
+          <ul class="links" aria-label="Selected games writing">
+            <li><a href="URL">Article title, Eurogamer</a></li>
+          </ul> -->
+          <!-- NORTHUMBRIA DETAIL: add one personal sentence from Grace here -->
+          <aside class="qa-note" aria-labelledby="qa-h">
+            <h3 id="qa-h">From Grace’s Hodderscape Q&amp;A</h3>
+            <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section id="books" class="books" aria-labelledby="books-h" tabindex="-1">
     <div class="wrap">
@@ -474,27 +497,6 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       </ul>
 
       <p class="world"><span class="dia" aria-hidden="true"></span><span><cite><a href="#idolfire">Idolfire</a></cite> and <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
-    </div>
-  </section>
-
-  <section id="about" class="about" aria-labelledby="about-h" tabindex="-1">
-    <div class="wrap">
-      <div>
-        <h2 id="about-h">About Grace</h2>
-        <!-- BIO: edit here -->
-        <p>Grace Curtis is a science fiction and fantasy author from Newcastle upon Tyne. Her four novels take readers from a climate-ravaged Earth to a hotel drifting through space and a city buried beneath the soil. She’s written about video games for Eurogamer and Edge, and away from her desk she’s often out hiking or climbing.</p>
-        <p class="about-role">Grace has worked at Future Friends as a Client Manager since February 2021. She supports game developers day to day, helping them with social media, PR, marketing and long-term strategy.</p>
-        <!-- GAMES WRITING: add verified links, then uncomment
-        <ul class="links" aria-label="Selected games writing">
-          <li><a href="URL">Article title, Eurogamer</a></li>
-        </ul> -->
-        <!-- NORTHUMBRIA DETAIL: add one personal sentence from Grace here -->
-        <aside class="qa-note" aria-labelledby="qa-h">
-          <h3 id="qa-h">From Grace’s Hodderscape Q&amp;A</h3>
-          <p>In a Q&amp;A published by Hodderscape, Grace names post-Roman Britain, Breath of the Wild and Dark Souls as influences on Idolfire, and Anor Londo as a reference for Nivela. <a href="https://hodderscape.co.uk/blogs/exclusive-author-content/grace-curtis-on-writing-characters-and-creating-different-worlds">Read the Hodderscape Q&amp;A with Grace Curtis</a>.</p>
-        </aside>
-      </div>
-      <img class="about-heather" src="images/illustrations/heather-sprig.webp" width="338" height="440" alt="" loading="lazy">
     </div>
   </section>
 
