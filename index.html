@@ -72,7 +72,21 @@ nav a:hover,nav a:focus-visible{color:var(--moon);border-color:var(--brass)}
 .hero-portrait-details{position:absolute;left:calc(100% + .3rem);bottom:-.8rem;width:clamp(2.55rem,5vw,4.25rem);pointer-events:none}
 .hero-compass{position:relative;display:block;width:100%;height:auto}
 .hero-heather{position:absolute;left:.4rem;bottom:69%;width:70%;height:auto;transform:rotate(21deg)}
-.hero-spacecraft{display:none}
+.hero-spacecraft{
+  --ship-drift: .32rem;
+  position:absolute;z-index:0;right:0;bottom:.85rem;width:clamp(2.75rem,12vw,4.5rem);height:auto;
+  opacity:.78;filter:brightness(.9) saturate(.9);pointer-events:none
+}
+@media (max-width:47.99rem){
+  .hero-copy{position:relative}
+}
+@keyframes spacecraft-drift{
+  0%,100%{transform:translateX(calc(-1 * var(--ship-drift)))}
+  50%{transform:translateX(var(--ship-drift))}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero-spacecraft{animation:spacecraft-drift 40s ease-in-out infinite}
+}
 .btn{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.5rem;background:var(--brass);color:var(--indigo);
   font:700 1rem/1 var(--sans);text-decoration:none;padding:1rem 1.35rem;border-radius:2px}
 .btn:hover{background:#d3ad82}
@@ -160,7 +174,11 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
   .hero-landscape{object-position:center 67%}
   .hero::before{background:linear-gradient(90deg,#191c32f7 0%,#191c32dc 32%,#191c328c 52%,#191c3212 73%,transparent 100%)}
   .hero-portrait{width:min(81%,17.25rem)}
-  .hero-spacecraft{display:block;position:absolute;z-index:-1;top:21%;left:63%;width:clamp(1.8rem,3.35vw,3.2rem);height:auto;opacity:.36;filter:brightness(.72) saturate(.72);pointer-events:none}
+  .hero-spacecraft{
+    --ship-drift:.55rem;
+    inset:35% auto auto calc(50% + clamp(1.25rem,2.35vw,2.55rem));
+    width:clamp(5rem,7vw,6.875rem)
+  }
   .hero-action .trail{display:block}
   .about .wrap{grid-template-columns:minmax(0,38rem) minmax(0,1fr)}
   .about-heather{width:clamp(8rem,17vw,14rem)}
@@ -281,12 +299,12 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
     <img class="hero-landscape" src="images/golden-moorland-1672.webp"
          srcset="images/golden-moorland-1040.webp 1040w, images/golden-moorland-1672.webp 1672w"
          sizes="(max-width: 47.99rem) 1040px, 100vw" width="1672" height="941" fetchpriority="high" alt="">
-    <img class="hero-spacecraft" src="images/illustrations/floating-hotel-spacecraft.webp" width="144" height="42" alt="">
     <div class="wrap">
       <div class="hero-copy">
         <h1 id="page-title">Grace Curtis</h1>
         <p class="sub">Worlds worth getting lost in</p>
         <p class="origin">Science fiction, fantasy and a weakness for a good side quest.</p>
+        <img class="hero-spacecraft" src="images/illustrations/floating-hotel-spacecraft.webp" width="288" height="85" alt="">
         <div class="hero-action">
           <a class="btn" href="#mood-selector">Find your next read <span class="chev" aria-hidden="true"></span></a>
           <svg class="trail" viewBox="0 0 188 104" aria-hidden="true" focusable="false" fill="none">
