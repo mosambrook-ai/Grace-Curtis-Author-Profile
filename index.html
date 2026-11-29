@@ -261,9 +261,6 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
 .mood-result-art{position:relative}
 .mood-result img{display:block;width:min(100%,15rem);height:auto;margin-inline:auto}
 .mood-result .mood-frontier-hat{position:absolute;inset:auto 0 0 auto;width:clamp(2.15rem,6vw,3.6rem);margin:0}
-.frontier-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
-.frontier-card-footer .pub{align-self:center}
-.frontier-ray-gun{display:block;width:2.4rem;height:1.65rem;object-fit:contain;margin-inline-start:auto}
 .mood-result .btn{line-height:1.3;border-radius:.55rem;margin-top:1rem}
 .mood-reset{display:block;padding:.6rem 0;border:0;background:transparent;margin-top:.3rem;text-align:left}
 .card:has(h3:target){outline:2px solid var(--brass);outline-offset:5px}
@@ -383,6 +380,32 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           </div>
           <button class="mood-back" type="button">Back to moods</button>
         </div>
+        <template id="mood-artwork">
+          <div data-book="frontier">
+            <img src="images/illustrations/frontier.webp" width="192" height="192" alt="">
+            <img class="book-landscape" src="images/editorial/frontier-360.webp"
+                 srcset="images/editorial/frontier-360.webp 360w, images/editorial/frontier-640.webp 640w"
+                 width="360" height="450" alt="A lone traveller overlooks a distant settlement on copper-coloured plains.">
+          </div>
+          <div data-book="floating-hotel">
+            <img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="">
+            <img class="book-landscape" src="images/editorial/floating-hotel-360.webp"
+                 srcset="images/editorial/floating-hotel-360.webp 360w, images/editorial/floating-hotel-640.webp 640w"
+                 width="360" height="450" alt="A warmly lit hotel hangs above a planet in a field of stars.">
+          </div>
+          <div data-book="idolfire">
+            <img src="images/illustrations/idolfire.webp" width="192" height="192" alt="">
+            <img class="book-landscape" src="images/editorial/idolfire-360.webp"
+                 srcset="images/editorial/idolfire-360.webp 360w, images/editorial/idolfire-640.webp 640w"
+                 width="360" height="450" alt="Two travellers follow a winding path towards moonlit ruins.">
+          </div>
+          <div data-book="heavens-graveyard">
+            <img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="">
+            <img class="book-landscape" src="images/editorial/heavens-graveyard-360.webp"
+                 srcset="images/editorial/heavens-graveyard-360.webp 360w, images/editorial/heavens-graveyard-640.webp 640w"
+                 width="360" height="450" alt="A lantern-lit arch opens onto a buried city.">
+          </div>
+        </template>
         <div class="mood-result" hidden>
           <div>
             <h2 tabindex="-1">Your next read</h2>
@@ -394,6 +417,7 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
           </div>
           <div class="mood-result-art">
             <div class="mood-result-illustration"></div>
+            <p class="art-credit">AI-assisted illustration</p>
             <img class="mood-frontier-hat" src="images/illustrations/frontier-hat.webp" width="189" height="192" alt="" loading="lazy" hidden>
           </div>
         </div>
@@ -415,60 +439,33 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
       </div>
 
       <ul class="cards" role="list">
-        <li class="card book-world book-world--frontier">
-          <div class="book-world-art">
-            <img class="book-landscape" src="images/editorial/frontier-360.webp"
-                 srcset="images/editorial/frontier-360.webp 360w, images/editorial/frontier-640.webp 640w"
-                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
-                 width="360" height="450" alt="A lone traveller overlooks a distant settlement on copper-coloured plains." loading="lazy">
-            <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
-          </div>
-          <div class="book-heading"><img src="images/illustrations/frontier.webp" width="192" height="192" alt="" loading="lazy"><h3 id="frontier" tabindex="-1">Frontier</h3></div>
+        <li class="card book-world">
+          <img class="cover" src="images/covers/frontier.webp" alt="" width="600" height="900" loading="lazy">
+          <div class="book-heading"><h3 id="frontier" tabindex="-1">Frontier</h3></div>
           <p class="meta">Science fiction, 2023</p>
           <p class="hook">A queer space western on a climate-ravaged Earth.</p>
-          <div class="frontier-card-footer">
-            <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
+                    <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/frontier/9781529390520/"
                aria-label="View at publisher: Frontier">View at publisher<span class="chev" aria-hidden="true"></span></a>
-            <img class="frontier-ray-gun" src="images/illustrations/frontier-ray-gun.webp" width="191" height="192" alt="" loading="lazy">
-          </div>
         </li>
-        <li class="card book-world book-world--floating-hotel">
-          <div class="book-world-art">
-            <img class="book-landscape" src="images/editorial/floating-hotel-360.webp"
-                 srcset="images/editorial/floating-hotel-360.webp 360w, images/editorial/floating-hotel-640.webp 640w"
-                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
-                 width="360" height="450" alt="A warmly lit hotel hangs above a planet in a field of stars." loading="lazy">
-            <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
-          </div>
-          <div class="book-heading"><img src="images/illustrations/floating-hotel.webp" width="192" height="192" alt="" loading="lazy"><h3 id="floating-hotel" tabindex="-1">Floating Hotel</h3></div>
+        <li class="card book-world">
+          <img class="cover" src="images/covers/floating-hotel.webp" alt="" width="293" height="450" loading="lazy">
+          <div class="book-heading"><h3 id="floating-hotel" tabindex="-1">Floating Hotel</h3></div>
           <p class="meta">Science fiction, 2024</p>
           <p class="hook">A cosy mystery aboard a drifting space hotel, with a found family at its heart.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/floating-hotel/9781529391688/"
              aria-label="View at publisher: Floating Hotel">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card book-world book-world--idolfire">
-          <div class="book-world-art">
-            <img class="book-landscape" src="images/editorial/idolfire-360.webp"
-                 srcset="images/editorial/idolfire-360.webp 360w, images/editorial/idolfire-640.webp 640w"
-                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
-                 width="360" height="450" alt="Two travellers follow a winding path towards moonlit ruins." loading="lazy">
-            <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
-          </div>
-          <div class="book-heading"><img src="images/illustrations/idolfire.webp" width="192" height="192" alt="" loading="lazy"><h3 id="idolfire" tabindex="-1">Idolfire</h3></div>
+        <li class="card book-world">
+          <img class="cover" src="images/covers/idolfire.webp" alt="" width="440" height="677" loading="lazy">
+          <div class="book-heading"><h3 id="idolfire" tabindex="-1">Idolfire</h3></div>
           <p class="meta">Fantasy, 2025</p>
           <p class="hook">Two women cross the ruins of an empire in this slow-burn sapphic fantasy.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/idolfire/9781399730624/"
              aria-label="View at publisher: Idolfire">View at publisher<span class="chev" aria-hidden="true"></span></a>
         </li>
-        <li class="card book-world book-world--heavens-graveyard">
-          <div class="book-world-art">
-            <img class="book-landscape" src="images/editorial/heavens-graveyard-360.webp"
-                 srcset="images/editorial/heavens-graveyard-360.webp 360w, images/editorial/heavens-graveyard-640.webp 640w"
-                 sizes="(max-width: 22rem) 90vw, (max-width: 48rem) 46vw, 280px"
-                 width="360" height="450" alt="A lantern-lit arch opens onto a buried city." loading="lazy">
-            <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
-          </div>
-          <div class="book-heading"><img src="images/illustrations/heavens-graveyard.webp" width="192" height="192" alt="" loading="lazy"><h3 id="heavens-graveyard" tabindex="-1">Heaven’s Graveyard</h3></div>
+        <li class="card book-world">
+          <img class="cover" src="images/covers/heavens-graveyard.webp" alt="" width="585" height="900" loading="lazy">
+          <div class="book-heading"><h3 id="heavens-graveyard" tabindex="-1">Heaven’s Graveyard</h3></div>
           <p class="meta">Fantasy, 2026</p>
           <p class="hook">An archaeologist unearths a buried city in this sapphic fantasy mystery.</p>
           <a class="pub" href="https://www.hachette.co.uk/titles/grace-curtis/heavens-graveyard/9781399730693/"
@@ -476,7 +473,6 @@ footer{border-top:1px solid rgba(194,154,109,.28);padding:2rem 0;color:var(--lav
         </li>
       </ul>
 
-      <p class="art-credit">The landscape illustrations are AI-assisted interpretations of the novels.</p>
       <p class="world"><span class="dia" aria-hidden="true"></span><span><cite><a href="#idolfire">Idolfire</a></cite> and <cite><a href="#heavens-graveyard">Heaven’s Graveyard</a></cite> share a world and return to the city of Nivela roughly 2,000 years apart.</span></p>
     </div>
   </section>

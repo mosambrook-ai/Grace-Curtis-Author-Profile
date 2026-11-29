@@ -12,19 +12,19 @@ const resultArtwork = result.querySelector('.mood-result-illustration');
 const frontierHat = result.querySelector('.mood-frontier-hat');
 const explore = result.querySelector('.mood-explore');
 const publisher = result.querySelector('.mood-publisher');
+const artworkLibrary = selector.querySelector('#mood-artwork').content;
 let returnFocus;
 
 const choices = Array.from(selector.querySelectorAll('button[data-book]'), button => {
   const title = document.getElementById(button.dataset.book);
   const card = title?.closest('.card');
+  const artwork = artworkLibrary.querySelector(`[data-book="${button.dataset.book}"]`);
   return {
     button,
-    card,
     title,
     hook: card?.querySelector('.hook'),
-    artwork: card?.querySelector('.book-heading img'),
-    landscape: card?.querySelector('.book-landscape'),
-    cover: card?.querySelector('.cover'),
+    artwork: artwork?.querySelector('img'),
+    landscape: artwork?.querySelector('.book-landscape'),
     publisherLink: card?.querySelector('.pub'),
   };
 });
@@ -44,9 +44,9 @@ function cloneArtwork(artwork) {
   return illustration;
 }
 
-if (choices.every(({title, hook, artwork, landscape, cover, publisherLink}) =>
-  title && hook && artwork && landscape && cover && publisherLink)) {
-  for (const {button, title, hook, artwork, landscape, cover, publisherLink} of choices) {
+if (choices.every(({title, hook, artwork, landscape, publisherLink}) =>
+  title && hook && artwork && landscape && publisherLink)) {
+  for (const {button, title, hook, artwork, landscape, publisherLink} of choices) {
     button.prepend(cloneArtwork(artwork));
 
     button.addEventListener('click', event => {
@@ -56,7 +56,7 @@ if (choices.every(({title, hook, artwork, landscape, cover, publisherLink}) =>
       resultHook.textContent = hook.textContent;
       const destination = cloneArtwork(landscape);
       destination.sizes = '(max-width: 36rem) 200px, 340px';
-      resultArtwork.replaceChildren(destination, cloneArtwork(cover));
+      resultArtwork.replaceChildren(destination);
       publisher.href = publisherLink.href;
       publisher.textContent = 'View at publisher';
       publisher.setAttribute('aria-label', publisherLink.getAttribute('aria-label'));
